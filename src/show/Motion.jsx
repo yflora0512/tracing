@@ -541,7 +541,7 @@ export function LayerStack({ y0 }) {
 /* ── 마지막 구간 관심 지표 카드 (시안 m2 = 22:4395 → 누르면 22:1249 → 22:1181) ──
    카드 배경(탭·제목·말풍선)은 막대를 뺀 시안 이미지, 막대 7개는 직접 그려 높이가 움직인다.
    처음: 카드가 화면에 들어오면 막대가 아래에서 차오른다(수분, 손가락이 '수분' 탭 위에 닿은 화면).
-   누르면: 탭이 눌려 막대가 다시 차오르고(수분) → 이어서 '유분'으로 넘어가며 막대 높이가 바뀐다. 한 번 더 누르면 처음으로.
+   누르면: 탭이 눌린 뒤 곧바로 '유분'으로 넘어가며 막대 높이가 부드럽게 바뀐다. 한 번 더 누르면 수분 높이로 돌아간다.
    막대 [x, 높이] (카드 기준, 아래 끝 350.2, 너비 45.1), 마지막 막대(오늘)는 파란 그라데이션 + 점 */
 const CARD_BG = ["m2-b1.jpg", "m2-b2.jpg", "m2-b3.jpg"];
 const BAR_X = [25.4, 79.4, 133.3, 187.3, 241.3, 295.2, 349.2];
@@ -573,9 +573,9 @@ export function CardSwitch({ style, cls, g }) {
   const press = () => {
     clear();
     if (s !== 0) return setS(0);
+    /* 막대를 비우지 않고 탭만 눌린 뒤, 바로 유분 높이로 부드럽게 옮겨 간다 */
     setS(1);
-    setGrow(0);
-    timer.current = [setTimeout(() => setGrow(1), 60), setTimeout(() => setS(2), 1300)];
+    timer.current = [setTimeout(() => setS(2), 380)];
   };
   const h = (s === 2 ? BAR_H.oil : BAR_H.water).map((v) => v * grow);
   return (

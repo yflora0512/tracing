@@ -195,9 +195,9 @@
 @keyframes x-scan-line { from { transform: translateY(var(--from)); } to { transform: translateY(var(--to)); } }
 .x-scan__line.is-out { animation: x-scan-out 0.4s ease both; }
 @keyframes x-scan-out { from { transform: translateY(var(--to)); opacity: 1; } to { transform: translateY(var(--to)); opacity: 0; } }
-/* 진행 바 4칸: 지금 구간 칸이 왼쪽부터 차오름 */
-.x-scan__seg { position: absolute; z-index: 2; top: calc(158.6 * var(--k)); width: calc(56.1 * var(--k)); height: calc(3.1 * var(--k)); border-radius: calc(2 * var(--k)); background: linear-gradient(90deg, #5c9fe3, #3e8ede); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
-.x-scan__seg.is-full { transform: scaleX(1); }
-.x-scan__seg.is-fill { animation: x-scan-seg linear both; }
-@keyframes x-scan-seg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.x-scan.is-off .x-scan__line, .x-scan.is-off .x-scan__seg { animation-play-state: paused; }
+/* 진행 바 4칸: 지금 구간 칸이 파란색으로 왼쪽부터 차오르고, 끝난 칸은 검정 */
+.x-scan__seg { position: absolute; z-index: 2; top: calc(158.6 * var(--k)); width: calc(56.1 * var(--k)); height: calc(3.1 * var(--k)); pointer-events: none; transition: top 0.22s ease; }
+.x-scan__seg.is-end { top: calc(162.6 * var(--k)); }
+.x-scan__seg b { position: absolute; inset: 0; background-color: #3e8ede; transform-origin: 0 50%; transform: scaleX(0); transition-property: transform, background-color; transition-timing-function: linear, ease; }
+.x-scan__seg.is-done b { background-color: #222; }
+.x-scan.is-off .x-scan__line { animation-play-state: paused; }

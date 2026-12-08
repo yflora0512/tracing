@@ -651,11 +651,19 @@ export function ScanSeq({ style, cls, g }) {
         {SCAN_SEQ.map(([src], n) => (
           <img key={src} src={asset(`x2/ov/${src}`)} alt="" className={n === i ? "is-on" : n === p ? "is-prev" : ""} loading="lazy" decoding="async" />
         ))}
+        {/* 진행 바: 지금 구간 칸은 파란색으로 차오르고, 다음 구간이 시작되면 끝난 칸은 검정(#222)으로 바뀜. 측정 완료 화면은 네 칸 모두 검정 */}
+        {SEG_X.map((x, n) => {
+          const end = i === SCAN_SEQ.length - 1;
+          const full = run && (done || n <= seg);
+          const black = end || (seg >= 0 ? n < seg : run && n < 3);
+          return (
+            <i key={x} className={`x-scan__seg${black ? " is-done" : ""}${end ? " is-end" : ""}`} style={{ left: k(x), opacity: run ? 1 : 0 }}>
+              <b style={{ transform: `scaleX(${full ? 1 : 0})`, transitionDuration: run && n === seg ? `${dur}ms, 0.35s` : run ? "0s, 0.35s" : "0s, 0s" }} />
+            </i>
+          );
+        })}
         {run && (
           <>
-            {SEG_X.map((x, n) => (
-              <i key={`s${n}-${n === seg ? i : "x"}`} className={`x-scan__seg${done || n < seg || (seg < 0 && !done) ? " is-full" : n === seg ? " is-fill" : ""}`} style={{ left: k(x), animationDuration: `${dur}ms` }} />
-            ))}
             <i key={`l${i}`} className={`x-scan__line${i === SCAN_SEQ.length - 1 ? " is-out" : ""}`} style={{ "--from": k(lineFrom), "--to": k(lineTo), animationDuration: seg >= 0 ? `${dur}ms` : undefined }} />
           </>
         )}

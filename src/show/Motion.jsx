@@ -672,3 +672,69 @@ export function ScanSeq({ style, cls, g }) {
     </div>
   );
 }
+
+/* ── 화장 안내 패널 (시안 22:1387, 1122,30620 637×130) ──
+   스크롤하지 않아도 보이는 동안 계속 반복:
+   블러셔 3/4 '광대 위쪽에 가볍게 두드려요' — 세 번째 칸이 파랗게 차오름
+   → 블러셔 4/4 '남은 색을 가볍게 블렌딩해요' — 세 번째 칸은 검정, 네 번째 칸이 차오름 → 처음으로.
+   배경은 글자·진행 바를 뺀 시안 이미지(m4-bg), 글자와 진행 바는 직접 그린다. 좌표는 패널 기준. */
+const GUIDE = [
+  { a: "광대 위쪽에 ", b: "두드려요", step: "블러셔 3/4", left: "4분" },
+  { a: "남은 색을 ", b: "블렌딩해요", step: "블러셔 4/4", left: "2분" },
+];
+const GSEG = [[128, 114.3], [246.4, 76.2], [326.7, 114.3], [445, 76.2]];
+const G_FILL = 2600; // 한 칸이 차오르는 시간
+const G_HOLD = [300, 900]; // 다 찬 뒤 머무는 시간
+export function GuidePanel({ style, cls, g }) {
+  const [s, setS] = useState(0); // 0: 3/4, 1: 4/4
+  const [run, setRun] = useState(false); // false: 지금 칸 비움(바로), true: 차오름
+  const [on, setOn] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!run) {
+      const t = setTimeout(() => setRun(true), 80);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => {
+      setRun(false);
+      setS((v) => 1 - v);
+    }, G_FILL + G_HOLD[s]);
+    return () => clearTimeout(t);
+  }, [on, run, s]);
+  const cur = 2 + s; // 지금 차오르는 칸
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <div className="x-guide" role="img" aria-label={`${GUIDE[s].step}: ${GUIDE[s].a}가볍게 ${GUIDE[s].b}, ${GUIDE[s].left} 남음`}>
+        <img src={asset("x2/ov/m4-bg.jpg")} alt="" loading="lazy" decoding="async" />
+        {GUIDE.map((m, i) => (
+          <div key={i} className={`x-guide__set${i === s ? " is-on" : ""}`} aria-hidden="true">
+            <p className="x-guide__msg">
+              {m.a}
+              <em>가볍게</em> {m.b}
+            </p>
+            <p className="x-guide__step">{m.step}</p>
+            <p className="x-guide__left">
+              <b>{m.left}</b> 남음
+            </p>
+          </div>
+        ))}
+        {GSEG.map(([x, w], n) => {
+          const done = n < cur;
+          const fill = n === cur && run ? 1 : done ? 1 : 0;
+          return (
+            <i key={x} className={`x-guide__seg${done ? " is-done" : ""}`} style={{ left: k(x), width: k(w) }} aria-hidden="true">
+              <b style={{ transform: `scaleX(${fill})`, transitionDuration: n === cur && run ? `${G_FILL}ms, 0.4s` : "0s, 0.4s" }} />
+            </i>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -683,8 +683,8 @@ const GUIDE = [
   { a: "남은 색을 ", b: "블렌딩해요", step: "블러셔 4/4", left: "2분" },
 ];
 const GSEG = [[128, 114.3], [246.4, 76.2], [326.7, 114.3], [445, 76.2]];
-const G_FILL = 2600; // 한 칸이 차오르는 시간
-const G_HOLD = [300, 900]; // 다 찬 뒤 머무는 시간
+const G_FILL = 1300; // 한 칸이 차오르는 시간
+const G_HOLD = [150, 450]; // 다 찬 뒤 머무는 시간
 export function GuidePanel({ style, cls, g }) {
   const [s, setS] = useState(0); // 0: 3/4, 1: 4/4
   const [run, setRun] = useState(false); // false: 지금 칸 비움(바로), true: 차오름

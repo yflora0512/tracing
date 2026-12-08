@@ -221,8 +221,6 @@
 .x-hlogo path { fill: #fff; transform-box: fill-box; }
 .x-hlogo path { stroke: #fff; stroke-width: 1.2; stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0; }
 .x-hlogo.is-on path { animation: x-hlogo-trace 1.6s cubic-bezier(0.45, 0, 0.25, 1) 0.2s forwards, x-hlogo-fill 0.8s ease 1.3s forwards; }
-.x-hlogo.is-on .x-hlogo__colon { animation: x-hlogo-blink 2.4s ease-in-out 2.6s infinite; }
 @keyframes x-hlogo-trace { to { stroke-dashoffset: 0; } }
 @keyframes x-hlogo-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
-@keyframes x-hlogo-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-@media (prefers-reduced-motion: reduce) { .x-hlogo path, .x-hlogo__colon { animation: none !important; stroke-dashoffset: 0; fill-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .x-hlogo path { animation: none !important; stroke-dashoffset: 0; fill-opacity: 1; } }

@@ -764,3 +764,43 @@ export function HeroLogo() {
     </svg>
   );
 }
+
+/* ── 스캔 결과 화면의 관리 코스 (시안 22:3138, 화면 679,24563 기준) ──
+   스크롤하지 않아도 보이는 동안 STEP 1 → 2 → 3 카드가 옆으로 넘어가고 다시 처음으로. 아래 점도 함께 바뀐다.
+   배경은 카드·점을 뺀 시안(scan-result-bg), 카드는 시안에서 한 장씩 뽑은 이미지(course1~3). */
+const COURSE_STEP = 246.2; // 카드 236.6 + 간격 9.6
+export function CourseCarousel({ style, cls, g }) {
+  const [i, setI] = useState(0);
+  const [on, setOn] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setTimeout(() => setI((v) => (v + 1) % 3), 2200);
+    return () => clearTimeout(t);
+  }, [i, on]);
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <div className="x-course">
+        <img className="x-course__bg" src={asset("x2/ov/scan-result-bg.jpg")} alt="피부 스캔 결과 화면" loading="lazy" decoding="async" />
+        <div className="x-course__win">
+          <div className="x-course__track" style={{ transform: `translateX(${k(-COURSE_STEP * i)})` }}>
+            {[1, 2, 3].map((n) => (
+              <img key={n} src={asset(`x2/ov/course${n}.png`)} alt={["STEP 1 수분 앰플", "STEP 2 갈바닉 디바이스", "STEP 3 수분 크림"][n - 1]} style={{ left: k(COURSE_STEP * (n - 1)) }} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </div>
+        <div className="x-course__dots" aria-hidden="true">
+          {[0, 1, 2].map((n) => (
+            <i key={n} className={n === i ? "is-on" : ""} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

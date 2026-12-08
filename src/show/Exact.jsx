@@ -89,7 +89,7 @@ export function Part({ y0, y1, tiles, skip, still, imgs = [], children, classNam
       ))}
       {imgs.map((m) => {
         const gi = pickGroup(groups, m.y, m.h);
-        const g = gi < 0 ? undefined : `${y0}-${gi}`;
+        const g = m.g || (gi < 0 ? undefined : `${y0}-${gi}`); // m.g: 여러 이미지를 한 묶음으로 같이 띄울 때
         const style = { left: k(m.x), top: k(m.y - y0), width: k(m.w), height: k(m.h), borderRadius: m.r ? k(m.r) : undefined };
         const cls = m.scrub ? "x-abs x-scrub" : m.text ? "x-abs x-rise" : "x-abs x-img";
         if (m.render) return <span key={m.key || m.src} style={{ display: "contents" }}>{m.render(style, cls, g)}</span>;

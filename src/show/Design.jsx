@@ -5,7 +5,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel, HeroLogo, CourseCarousel } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel, HeroLogo } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -45,7 +45,8 @@ const IB = [
   ov('g2', '최근 4주 수분 그래프 · 중간 고점 후 하락', { g: 'skin-change' }),
   ov('g3', '최근 4주 수분 그래프 · 하락 후 반등', { g: 'skin-change' }),
   ov('scan-ready', '피부 스캔 준비 화면', { key: 'scan-ready', render: (style, cls, g) => <ScanSeq style={style} cls={cls} g={g} /> }),
-  ov('scan-result', '피부 스캔 결과 화면', { key: 'scan-result', render: (style, cls, g) => <CourseCarousel style={style} cls={cls} g={g} /> }),
+  /* 관리 코스 카드 넘김(CourseCarousel)은 STEP 3 시안 확인 뒤 연결: render: (style, cls, g) => <CourseCarousel style={style} cls={cls} g={g} /> */
+  ov('scan-result', '피부 스캔 결과 화면'),
   ov('change', '피부 변화 화면'),
   ov('routine', '루틴 설정 화면'),
   ov('m1', '화장대 위 거울 디바이스 목업'),

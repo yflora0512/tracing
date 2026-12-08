@@ -539,25 +539,56 @@ export function LayerStack({ y0 }) {
 }
 
 /* ── 마지막 구간 관심 지표 카드 (시안 m2 = 22:4395 → 누르면 22:1249 → 22:1181) ──
-   처음: 손가락이 '수분' 탭 위에 닿은 화면. 카드를 누르면 탭이 눌려 수분 화면이 되고, 이어서 '유분' 탭으로 넘어가 보통·40 화면으로 바뀐다.
-   한 번 더 누르면 처음 화면으로 돌아간다. */
-const CARD_STATES = ["m2.jpg", "m2-s2.jpg", "m2-s3.jpg"];
+   카드 배경(탭·제목·말풍선)은 막대를 뺀 시안 이미지, 막대 7개는 직접 그려 높이가 움직인다.
+   처음: 카드가 화면에 들어오면 막대가 아래에서 차오른다(수분, 손가락이 '수분' 탭 위에 닿은 화면).
+   누르면: 탭이 눌려 막대가 다시 차오르고(수분) → 이어서 '유분'으로 넘어가며 막대 높이가 바뀐다. 한 번 더 누르면 처음으로.
+   막대 [x, 높이] (카드 기준, 아래 끝 350.2, 너비 45.1), 마지막 막대(오늘)는 파란 그라데이션 + 점 */
+const CARD_BG = ["m2-b1.jpg", "m2-b2.jpg", "m2-b3.jpg"];
+const BAR_X = [25.4, 79.4, 133.3, 187.3, 241.3, 295.2, 349.2];
+const BAR_H = {
+  water: [157.9, 148.9, 162.4, 135.3, 117.3, 99.2, 72.2],
+  oil: [107.5, 148.9, 133.4, 146.8, 103.4, 129.2, 146.8],
+};
 export function CardSwitch({ style, cls, g }) {
   const [s, setS] = useState(0);
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const [grow, setGrow] = useState(0); // 0: 막대 비움, 1: 차오름
+  const ref = useRef(null);
+  const timer = useRef([]);
+  const clear = () => timer.current.forEach(clearTimeout);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) setGrow(1);
+      else if (e.boundingClientRect.top > window.innerHeight) {
+        clear();
+        setGrow(0);
+        setS(0);
+      }
+    }, { rootMargin: "0px 0px -15% 0px" });
+    io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      clear();
+    };
+  }, []);
   const press = () => {
-    clearTimeout(timer.current);
+    clear();
     if (s !== 0) return setS(0);
     setS(1);
-    timer.current = setTimeout(() => setS(2), 900);
+    setGrow(0);
+    timer.current = [setTimeout(() => setGrow(1), 60), setTimeout(() => setS(2), 1300)];
   };
+  const h = (s === 2 ? BAR_H.oil : BAR_H.water).map((v) => v * grow);
   return (
     /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
-    <div className={cls} style={style} data-g={g}>
+    <div className={cls} style={style} data-g={g} ref={ref}>
       <button type="button" className={`x-card is-s${s}`} onClick={press} aria-label={s === 2 ? "관심 지표 유분 보통, 다시 누르면 처음으로" : "관심 지표 카드, 누르면 수분에서 유분으로 바뀝니다"}>
-        {CARD_STATES.map((src, i) => (
+        {CARD_BG.map((src, i) => (
           <img key={src} src={asset(`x2/ov/${src}`)} alt="" className={i === s ? "is-on" : ""} loading="lazy" decoding="async" />
+        ))}
+        {BAR_X.map((x, i) => (
+          <i key={x} className={`x-card__bar${i === 6 ? " is-today" : ""}`} style={{ "--i": i, left: k(x), height: k(h[i]), transitionDuration: grow ? undefined : "0s" }}>
+            {i === 6 && <b />}
+          </i>
         ))}
         <i className="x-card__tap" aria-hidden="true" />
       </button>

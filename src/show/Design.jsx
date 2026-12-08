@@ -81,8 +81,8 @@ export default function Design() {
         <FlowExact />
       </Part>
       <PersonaSwitch />
-      {/* 컬러 코드(시안 Group 218, 12807–14132)는 모션 없이 그대로 */}
-      <Part y0={B0} y1={B1_END} tiles={B} still={(t) => t.y >= 12807 && t.y < 14132}>
+      {/* 컬러 코드(시안 Group 218, 12807–14132)와 Scale·Overlap·Intensity 카드 글자(11933–12481)는 떠오르지 않고 그대로, 카드 그래픽만 반복 */}
+      <Part y0={B0} y1={B1_END} tiles={B} still={(t) => (t.y >= 12807 && t.y < 14132) || (t.y >= 11933 && t.y < 12481)}>
         {/* 로고타입: 가이드 선 → Trac:ing 외곽선이 그려지고 채워진다 */}
         <LogoDraw y={0} />
         {/* 디자인 모티프 카드: 내려와 화면에 들어오면 재생 */}

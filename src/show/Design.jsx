@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import Screens from './Screens.jsx';
-import Cursor from './Cursor.jsx';
 import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
@@ -68,7 +67,6 @@ export default function Design() {
   }, []);
   return (
     <div className="d-root x" id="d-top" ref={root}>
-      <Cursor />
       <header>
         <h1 className="x-live">Trac:ing — Every day, effortlessly you</h1>
         <Part y0={0} y1={1080} tiles={C}>

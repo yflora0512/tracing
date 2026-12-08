@@ -540,7 +540,7 @@ export function LayerStack({ y0 }) {
 
 /* ── 마지막 구간 관심 지표 카드 (시안 m2 = 22:4395 → 누르면 22:1249 → 22:1181) ──
    카드 배경(탭·제목·말풍선)은 막대를 뺀 시안 이미지, 막대 7개는 직접 그려 높이가 움직인다.
-   카드가 화면에 들어오면 막대가 차오르고, 보이는 동안 2.4초마다 수분 ↔ 유분이 저절로 바뀐다(막대가 왼쪽부터 차르르).
+   카드가 화면에 들어오면 막대가 차오르고, 보이는 동안 1.5초마다 수분 ↔ 유분이 저절로 바뀐다(막대가 왼쪽부터 차르르).
    막대 [x, 높이] (카드 기준, 아래 끝 350.2, 너비 45.1), 마지막 막대(오늘)는 파란 그라데이션 + 점 */
 const CARD_BG = ["m2-b1.jpg", "m2-b2.jpg", "m2-b3.jpg"];
 const BAR_X = [25.4, 79.4, 133.3, 187.3, 241.3, 295.2, 349.2];
@@ -557,7 +557,7 @@ export function CardSwitch({ style, cls, g }) {
   const next = () => setS((v) => (v === 2 ? 1 : 2));
   const start = () => {
     clearInterval(tick.current);
-    tick.current = setInterval(next, 2400);
+    tick.current = setInterval(next, 1500);
   };
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

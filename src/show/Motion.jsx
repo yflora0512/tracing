@@ -540,8 +540,7 @@ export function LayerStack({ y0 }) {
 
 /* ── 마지막 구간 관심 지표 카드 (시안 m2 = 22:4395 → 누르면 22:1249 → 22:1181) ──
    카드 배경(탭·제목·말풍선)은 막대를 뺀 시안 이미지, 막대 7개는 직접 그려 높이가 움직인다.
-   처음: 카드가 화면에 들어오면 막대가 아래에서 차오른다(수분, 손가락이 '수분' 탭 위에 닿은 화면).
-   누르면: 탭이 눌린 뒤 곧바로 '유분'으로 넘어가며 막대 높이가 부드럽게 바뀐다. 한 번 더 누르면 수분 높이로 돌아간다.
+   카드가 화면에 들어오면 막대가 차오르고, 보이는 동안 2.4초마다 수분 ↔ 유분이 저절로 바뀐다(막대가 왼쪽부터 차르르).
    막대 [x, 높이] (카드 기준, 아래 끝 350.2, 너비 45.1), 마지막 막대(오늘)는 파란 그라데이션 + 점 */
 const CARD_BG = ["m2-b1.jpg", "m2-b2.jpg", "m2-b3.jpg"];
 const BAR_X = [25.4, 79.4, 133.3, 187.3, 241.3, 295.2, 349.2];
@@ -550,38 +549,45 @@ const BAR_H = {
   oil: [107.5, 148.9, 133.4, 146.8, 103.4, 129.2, 146.8],
 };
 export function CardSwitch({ style, cls, g }) {
+  /* 화면에 보이는 동안 스크롤하지 않아도 수분 ↔ 유분이 저절로 번갈아 바뀌고, 막대가 차르르 이어서 움직인다. 누르면 바로 다음으로. */
   const [s, setS] = useState(0);
-  const [grow, setGrow] = useState(0); // 0: 막대 비움, 1: 차오름
+  const [grow, setGrow] = useState(0);
   const ref = useRef(null);
-  const timer = useRef([]);
-  const clear = () => timer.current.forEach(clearTimeout);
+  const tick = useRef(0);
+  const next = () => setS((v) => (v === 2 ? 1 : 2));
+  const start = () => {
+    clearInterval(tick.current);
+    tick.current = setInterval(next, 2400);
+  };
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setGrow(1);
-      else if (e.boundingClientRect.top > window.innerHeight) {
-        clear();
-        setGrow(0);
-        setS(0);
+      if (e.isIntersecting) {
+        setGrow(1);
+        if (!reduce) start();
+      } else {
+        clearInterval(tick.current);
+        if (e.boundingClientRect.top > window.innerHeight) {
+          setGrow(0);
+          setS(0);
+        }
       }
-    }, { rootMargin: "0px 0px -15% 0px" });
+    }, { rootMargin: "0px 0px -10% 0px" });
     io.observe(ref.current);
     return () => {
       io.disconnect();
-      clear();
+      clearInterval(tick.current);
     };
   }, []);
   const press = () => {
-    clear();
-    if (s !== 0) return setS(0);
-    /* 막대를 비우지 않고 탭만 눌린 뒤, 바로 유분 높이로 부드럽게 옮겨 간다 */
-    setS(1);
-    timer.current = [setTimeout(() => setS(2), 380)];
+    next();
+    start();
   };
   const h = (s === 2 ? BAR_H.oil : BAR_H.water).map((v) => v * grow);
   return (
     /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
     <div className={cls} style={style} data-g={g} ref={ref}>
-      <button type="button" className={`x-card is-s${s}`} onClick={press} aria-label={s === 2 ? "관심 지표 유분 보통, 다시 누르면 처음으로" : "관심 지표 카드, 누르면 수분에서 유분으로 바뀝니다"}>
+      <button type="button" className={`x-card is-s${s}`} onClick={press} aria-label={s === 2 ? "관심 지표 유분 보통 40" : "관심 지표 수분 낮음 32"}>
         {CARD_BG.map((src, i) => (
           <img key={src} src={asset(`x2/ov/${src}`)} alt="" className={i === s ? "is-on" : ""} loading="lazy" decoding="async" />
         ))}

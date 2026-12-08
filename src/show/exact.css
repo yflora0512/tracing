@@ -174,7 +174,7 @@
 .x-card.is-s0 .x-card__tap { animation: x-card-tap 2s ease-out 1s infinite; }
 @keyframes x-card-tap { 0% { opacity: 0.9; scale: 0.6; } 100% { opacity: 0; scale: 1.8; } }
 .x-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: calc(28 * var(--k)); }
-.x-card__bar { position: absolute; z-index: 1; bottom: calc((395 - 350.2) * var(--k)); width: calc(45.1 * var(--k)); border-radius: calc(8.84 * var(--k)); background: #e2e2e2; transition: height 0.75s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--i) * 0.035s); will-change: height; }
+.x-card__bar { position: absolute; z-index: 1; bottom: calc((395 - 350.2) * var(--k)); width: calc(45.1 * var(--k)); border-radius: calc(8.84 * var(--k)); background: #e2e2e2; transition: height 0.55s cubic-bezier(0.34, 1.25, 0.64, 1); transition-delay: calc(var(--i) * 0.07s); will-change: height; }
 .x-card__bar.is-today { background: linear-gradient(#3e8ede, rgb(62 142 222 / 0.25)); }
 .x-card__bar b { position: absolute; left: 50%; top: 0; width: calc(11 * var(--k)); height: calc(11 * var(--k)); margin: calc(-5.5 * var(--k)) 0 0 calc(-5.5 * var(--k)); border-radius: 50%; background: #3e8ede; box-shadow: 0 0 0 calc(2.2 * var(--k)) #fff; }
 .x-card img { z-index: 0; }

@@ -5,7 +5,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -48,7 +48,7 @@ const IB = [
   ov('change', '피부 변화 화면'),
   ov('routine', '루틴 설정 화면'),
   ov('m1', '화장대 위 거울 디바이스 목업'),
-  ov('m2', '관심 지표 카드'),
+  ov('m2', '관심 지표 카드', { key: 'm2', render: (style, cls, g) => <CardSwitch style={style} cls={cls} g={g} /> }),
   ov('m3', '두 손으로 볼을 감싸고 웃는 모습'),
   ov('m4', '화장 안내 문구 · 광대 위쪽에 가볍게 두드려요'),
   ov('m5', '겹친 원으로 표시된 피부 스캔 결과'),

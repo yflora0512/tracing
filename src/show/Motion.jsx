@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Flow from './Flow.jsx';
 import Value from './Value.jsx';
 import { PersonaExact } from './Persona.jsx';
@@ -534,6 +534,33 @@ export function LayerStack({ y0 }) {
       </svg>
       <b style={{ left: k(80), top: k(24525 - LY) }}>LOW</b>
       <b style={{ left: k(80), top: k(24790 - LY) }}>HIGH</b>
+    </div>
+  );
+}
+
+/* ── 마지막 구간 관심 지표 카드 (시안 m2 = 22:4395 → 누르면 22:1249 → 22:1181) ──
+   처음: 손가락이 '수분' 탭 위에 닿은 화면. 카드를 누르면 탭이 눌려 수분 화면이 되고, 이어서 '유분' 탭으로 넘어가 보통·40 화면으로 바뀐다.
+   한 번 더 누르면 처음 화면으로 돌아간다. */
+const CARD_STATES = ["m2.jpg", "m2-s2.jpg", "m2-s3.jpg"];
+export function CardSwitch({ style, cls, g }) {
+  const [s, setS] = useState(0);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const press = () => {
+    clearTimeout(timer.current);
+    if (s !== 0) return setS(0);
+    setS(1);
+    timer.current = setTimeout(() => setS(2), 900);
+  };
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g}>
+      <button type="button" className={`x-card is-s${s}`} onClick={press} aria-label={s === 2 ? "관심 지표 유분 보통, 다시 누르면 처음으로" : "관심 지표 카드, 누르면 수분에서 유분으로 바뀝니다"}>
+        {CARD_STATES.map((src, i) => (
+          <img key={src} src={asset(`x2/ov/${src}`)} alt="" className={i === s ? "is-on" : ""} loading="lazy" decoding="async" />
+        ))}
+        <i className="x-card__tap" aria-hidden="true" />
+      </button>
     </div>
   );
 }

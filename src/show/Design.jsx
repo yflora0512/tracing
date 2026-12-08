@@ -5,7 +5,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel, HeroLogo } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -14,7 +14,7 @@ import './exact.css';
    좌표·글자는 시안 그대로(Exact.jsx), 그 위에 모션(Motion.jsx)을 얹는다.
    0–1080 커버 · 1080–8097 overview·approach·코어 밸류(원 펼침)·Service Flow(원 펼침)
    · 페르소나(고정 → 한지우↔윤서진) · 9356~ 로고·모티프·컬러·키비주얼·아침/점심/저녁(다이얼)·피부 그래프·목업 */
-const C = [['c0.jpg', 0, 1080]];
+const C = [['hero-bg.jpg', 0, 1080]]; // 히어로: 로고만 뺀 시안(로고는 HeroLogo가 그림). 원본 통짜는 c0.jpg
 const A = [['a0.jpg', 1080, 2000], ['a1.jpg', 3080, 2000], ['a2.jpg', 5080, 2000], ['a3.jpg', 7080, 1017]];
 const END = 32036;
 const B = Array.from({ length: 12 }, (_, i) => 9356 + 2000 * i).map((y, i) => [`b${i}.jpg`, y, Math.min(2000, END - y)]);
@@ -71,7 +71,9 @@ export default function Design() {
       <Cursor />
       <header>
         <h1 className="x-live">Trac:ing — Every day, effortlessly you</h1>
-        <Part y0={0} y1={1080} tiles={C} />
+        <Part y0={0} y1={1080} tiles={C}>
+          <HeroLogo />
+        </Part>
       </header>
       <Part y0={1080} y1={8097} tiles={A} skip={(t) => skipFlow(t) || skipValue(t)}>
         {/* 사진 잔상: 시안 사진 자리 그대로 */}

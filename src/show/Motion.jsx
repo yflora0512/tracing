@@ -601,3 +601,48 @@ export function CardSwitch({ style, cls, g }) {
     </div>
   );
 }
+
+/* ── Scan Ready → 피부 스캔 (시안 22:2967 → Section 43:397) ──
+   버튼을 누르지 않아도, 화면에 보이는 동안 '스캔 시작'이 눌린 듯 반짝인 뒤
+   볼 → 구간 완료 → T존 → 구간 완료 → 턱 → 구간 완료 → 얼굴 전체 → 구간 완료 → 측정 완료로 넘어가고, 다시 스캔 준비로 돌아온다.
+   [이미지, 머무는 시간(ms)] — 화면을 누르면 바로 다음 장면으로. */
+const SCAN_SEQ = [
+  ["scan-ready.jpg", 2200],
+  ["sc1.jpg", 1100], ["sc2.jpg", 700],
+  ["sc3.jpg", 1100], ["sc4.jpg", 700],
+  ["sc5.jpg", 1100], ["sc6.jpg", 700],
+  ["sc7.jpg", 1100], ["sc8.jpg", 700],
+  ["sc9.jpg", 2200],
+];
+export function ScanSeq({ style, cls, g }) {
+  const [i, setI] = useState(0);
+  const prev = useRef(0);
+  const [p, setP] = useState(0); // 바로 전 장면: 새 장면이 다 나타날 때까지 아래에 그대로 둬서 겹쳐 비치지 않게
+  const [on, setOn] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setTimeout(() => setI((v) => (v + 1) % SCAN_SEQ.length), SCAN_SEQ[i][1]);
+    return () => clearTimeout(t);
+  }, [i, on]);
+  useEffect(() => {
+    setP(prev.current);
+    prev.current = i;
+  }, [i]);
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <button type="button" className={`x-scan is-${i === 0 ? "ready" : "run"}`} onClick={() => setI((v) => (v + 1) % SCAN_SEQ.length)} aria-label={i === 0 ? "피부 스캔 준비 화면, 잠시 뒤 스캔이 시작됩니다" : "피부 스캔 진행 화면"}>
+        {SCAN_SEQ.map(([src], n) => (
+          <img key={src} src={asset(`x2/ov/${src}`)} alt="" className={n === i ? "is-on" : n === p ? "is-prev" : ""} loading="lazy" decoding="async" />
+        ))}
+        <i className="x-scan__tap" aria-hidden="true" key={i === 0 ? "t" : "n"} />
+      </button>
+    </div>
+  );
+}

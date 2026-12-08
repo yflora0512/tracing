@@ -5,7 +5,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -43,7 +43,7 @@ const IB = [
   ov('g1', '최근 4주 수분 그래프 · 완만한 상승', { scrub: true }),
   ov('g2', '최근 4주 수분 그래프 · 중간 고점 후 하락', { scrub: true }),
   ov('g3', '최근 4주 수분 그래프 · 하락 후 반등', { scrub: true }),
-  ov('scan-ready', '피부 스캔 준비 화면'),
+  ov('scan-ready', '피부 스캔 준비 화면', { key: 'scan-ready', render: (style, cls, g) => <ScanSeq style={style} cls={cls} g={g} /> }),
   ov('scan-result', '피부 스캔 결과 화면'),
   ov('change', '피부 변화 화면'),
   ov('routine', '루틴 설정 화면'),

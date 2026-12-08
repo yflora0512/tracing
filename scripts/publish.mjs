@@ -21,7 +21,7 @@ const MESSAGE = process.argv[2] || 'Update Trac:ing showing page';
 const TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>';
 const TOKEN = execFileSync(GH, ['auth', 'token']).toString().trim();
 
-async function api(method, path, body, ok = []) {
+async function api(method, path, body, ok = [], tries = 0) {
   const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
     method,
     headers: {
@@ -32,6 +32,12 @@ async function api(method, path, body, ok = []) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if ((res.status === 403 || res.status === 429) && tries < 8) {
+    const wait = (+res.headers.get('retry-after') || 30 * (tries + 1)) * 1000;
+    console.log(`  … rate limited, waiting ${wait / 1000}s`);
+    await new Promise((r) => setTimeout(r, wait));
+    return api(method, path, body, ok, tries + 1);
+  }
   if (!res.ok && !ok.includes(res.status)) throw new Error(`${method} ${path} → ${res.status} ${await res.text()}`);
   return res.status === 204 ? null : { status: res.status, data: await res.json().catch(() => null) };
 }
@@ -76,7 +82,7 @@ async function pool(items, n, fn) {
 
 async function commitTree(branch, baseDir, files, message, extra = []) {
   console.log(`\n▶ ${branch}: uploading ${files.length + extra.length} files`);
-  const blobs = await pool(files, 6, async (rel) => {
+  const blobs = await pool(files, 2, async (rel) => {
     const content = readFileSync(join(baseDir, rel)).toString('base64');
     const { data } = await api('POST', '/git/blobs', { content, encoding: 'base64' });
     return { path: rel, mode: '100644', type: 'blob', sha: data.sha };

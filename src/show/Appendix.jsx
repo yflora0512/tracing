@@ -2,9 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import Annotated from './Annotated.jsx';
 import FlowDemo from './FlowDemo.jsx';
-import VideoSlot from './VideoSlot.jsx';
-import { AiTag, PhotoSplit, SkinChange } from './Photo.jsx';
-import { FeatureSlides, HowToUse, SpecFaq } from './Explain.jsx';
+import { PhotoSplit } from './Photo.jsx';
 import LiveScreen from './LiveScreen.jsx';
 import SyncDemo from './SyncDemo.jsx';
 import ZoomView from './ZoomView.jsx';
@@ -23,18 +21,15 @@ import './x.css';
 /* ---------------- chapters ---------------- */
 
 const CHAPTERS = [
-  ['overview', '01', 'Overview'],
-  ['problem', '02', 'Problem'],
-  ['target', '03', 'Target'],
-  ['insight', '04', 'Insight'],
-  ['brand', '05', 'Brand Concept'],
-  ['flow', '06', 'Experience Flow'],
-  ['features', '07', 'Key Features'],
-  ['sync', '08', 'Mirror × Mobile'],
-  ['use', '09', 'How to Use'],
-  ['guide', '10', 'UI Guideline'],
-  ['spec', '11', 'Spec & FAQ'],
-  ['screens', '12', 'Screens'],
+  ['overview', 'A', 'Home Screen'],
+  ['target', 'B', 'Target'],
+  ['insight', 'C', 'Insight'],
+  ['brand', 'D', 'Brand Concept'],
+  ['flow', 'E', 'Experience Flow'],
+  ['features', 'F', 'Screen Detail'],
+  ['sync', 'G', 'Mirror × Mobile'],
+  ['guide', 'H', 'UI Guideline'],
+  ['screens', 'I', 'Screens'],
 ];
 
 /* ---------------- content (기획서 · 실제 UI 근거) ---------------- */
@@ -106,9 +101,9 @@ const MAKEUP_PINS = [
   { l: 17.2, t: 20.8, w: 32.5, h: 6.6, k: 'Action', title: '지금 할 행동 한 줄', d: '“광대 위쪽에 가볍게 두드려요.” 얼굴 위에는 이 한 줄만 두고, 강조어(가볍게)만 파란색으로 표시합니다.' },
   { l: 17.2, t: 27.6, w: 32.5, h: 3.8, k: 'Progress', title: '단계 진행 · 남은 시간', d: '블러셔 3/4 · 4분 남음. 출근 시각 기준 타이머로, 단계별 남은 시간을 바 하나로 보여 줍니다.' },
   { l: 63, t: 14, w: 26.5, h: 14.5, k: 'Product', title: '지금 쓸 제품', d: '에스쁘아 블러 웨어 블러셔 · 크림 · 촉촉한 마무리 · 건조 피부 OK. 피부 기록과 맞는지까지 함께 알려 줍니다.' },
-  { l: 63, t: 30.5, w: 26.5, h: 57, k: 'Guide Video', title: '가이드 영상 패널', d: '단계별 시범 영상은 얼굴 밖 패널에서 재생합니다. (영상 자리 — 아래 Video 02 참고)' },
+  { l: 63, t: 30.5, w: 26.5, h: 57, k: 'Guide Video', title: '가이드 영상 패널', d: '단계별 시범 영상은 얼굴 밖 패널에서 재생합니다.' },
   { l: 55.4, t: 85.2, w: 4.4, h: 7.8, k: 'Voice', title: '음성 안내 · 명령', d: '화장 종료 5분·10분 전 음성으로 알리고, 손이 바쁠 때는 음성으로 다음 단계로 넘깁니다.' },
-  { l: 63, t: 89, w: 26.5, h: 6.8, k: 'Control', title: '이전 / 다음', d: '단계 이동 버튼. 같은 조작을 폰 리모컨(08 Mirror × Mobile)에서도 할 수 있습니다.' },
+  { l: 63, t: 89, w: 26.5, h: 6.8, k: 'Control', title: '이전 / 다음', d: '단계 이동 버튼. 같은 조작을 폰 리모컨에서도 할 수 있습니다.' },
 ];
 
 const SCAN_PINS = [
@@ -120,12 +115,6 @@ const SCAN_PINS = [
   { l: 63, t: 89, w: 26.5, h: 6.8, k: 'Action', title: '기록만 저장 / 관리 시작', d: '바로 관리를 시작하거나, 기록만 남기고 다음 날 변화 확인으로 넘길 수 있습니다.' },
 ];
 
-const PRODUCT_PINS = [
-  { l: 28, t: 11, w: 45, h: 41, k: 'Display Mirror', title: '거울이 되는 디스플레이', d: '평소에는 거울, 켜지면 1440 × 817 화면. 약 1m 거리에서 읽히도록 글자 크기와 대비를 정했습니다.' },
-  { l: 68, t: 10, w: 6, h: 38, k: 'Light Frame', title: '테두리 조명', d: '얼굴을 고르게 비추는 프레임 조명. 아침 메이크업과 저녁 스캔의 밝기 조건을 맞추는 역할입니다. (조명 사양 — 추가 자료 필요)' },
-  { l: 47.5, t: 51, w: 5, h: 20, k: 'Neck', title: '얼굴 높이에 맞춘 목', d: '앉은 자세에서 화면 중심이 얼굴 높이에 오도록 세운 지지대. (높이 · 각도 조절 사양 — 추가 자료 필요)' },
-  { l: 33, t: 63, w: 33, h: 17, k: 'Base', title: '탁상형 원형 받침', d: '화장대나 책상 위 어디에나 두는 탁상형. 벽 설치 없이 매일 같은 자리, 같은 거리에서 기록할 수 있습니다.' },
-];
 
 const MORNING_STEPS = [
   {
@@ -224,10 +213,10 @@ const CHANGE_REGIONS = [
   { key: 'trend', label: '7주 추이', x: 3, y: 15, w: 58, h: 57, title: '관리한 날부터 오르는 그래프', desc: '파란 칸은 관리를 이어 간 최근 4주(스캔 24회)입니다. 최근 4주 변화 +18%.' },
   { key: 'score', label: '점수 · 요약', x: 63, y: 14, w: 27, h: 31, title: '숫자 하나, 문장 하나', desc: '종합 피부 점수 72(▲4)와 “수분이 4주째 오르고 있어요” 한 줄 요약.' },
   { key: 'age', label: '피부 나이', x: 63, y: 46, w: 27, h: 50, title: '피부 나이 27세', desc: '3월 대비 2세 낮아졌고, 지금 추세의 12월 예상치를 함께 보여 줍니다.' },
-  { key: 'parts', label: '항목별', x: 4, y: 79, w: 57, h: 15, title: '항목별 지수', desc: '수분 36% · 유분 64% · 모공 20% · 모공 40%. (원본에 ‘모공’이 두 번 표기되어 확인 필요)' },
+  { key: 'parts', label: '항목별', x: 4, y: 79, w: 57, h: 15, title: '항목별 지수', desc: '수분 36% · 유분 64% · 모공 20% · 모공 40%.' },
 ];
 
-const CONNECT_TILES = [
+export const CONNECT_TILES = [
   { key: 'skin', icon: 'skin', big: '건조', label: '피부 상태', sub: '볼 · 3일째', row: 40.9, accent: true },
   { key: 'fix', icon: 'makeup', big: '볼', label: '보정 부위', sub: '블러셔 1회', row: 46.1 },
   { key: 'hold', icon: 'product', big: '13h', label: '쿠션 유지', sub: '세미 매트', row: 51.3 },
@@ -310,7 +299,7 @@ function Header() {
         {solid && cur}
       </span>
       <nav className="x-head__nav" aria-label="바로가기">
-        <a href="#index">Index</a>
+        <a href="#top">← 본편</a>
         <a className="x-head__cta" href="#/screens">
           Prototype <Icon name="arrowUpRight" size={14} />
         </a>
@@ -357,7 +346,6 @@ function Cover({ id, n, en, title, ko, tone, art, photo, photoAlt }) {
       <div className={`x-pcover x-pcover--${tone}`} id={id}>
         <div className="x-pcover__photo">
           <img src={asset(photo)} alt={photoAlt} loading="lazy" decoding="async" />
-          <AiTag dark={tone !== 'night'} />
         </div>
         <div className="x-pcover__in">
           <span className="x-cover__n">
@@ -413,7 +401,7 @@ function TraceFace({ spots = true, className = '' }) {
   );
 }
 
-function ConnectDemo() {
+export function ConnectDemo() {
   const [sel, setSel] = useState('skin');
   const t = CONNECT_TILES.find((x) => x.key === sel);
   return (
@@ -485,75 +473,23 @@ const HERO_SHOTS = [
   { img: 'scan-result.png', x: '30%', y: '52%', cap: '21:52 — 겹친 원으로 읽는 오늘의 피부' },
 ];
 
-/**
- * Cover v9 (ref. Re'lilla): a soft, blue-washed full-bleed photo of one day, a small mirror “window” in the centre
- * showing that moment's screen, one line of copy bottom-left, numbered dots, “Scroll for Discover”.
- */
-const COVER = [
-  { n: 1, photo: "photo/hero.jpg", pos: "62% 40%", screen: "home.png", time: "08:10 Morning", alt: "아침 홈 화면" },
-  { n: 2, photo: "photo/night.jpg", pos: "50% 35%", screen: "scan-result.png", time: "21:52 Night", alt: "저녁 스캔 결과 화면" },
-  { n: 3, photo: "photo/morning.jpg", pos: "50% 40%", screen: "change.png", time: "Day 14 Tomorrow", alt: "피부 변화 화면" },
-];
-
 function HeroCover() {
-  const [i, setI] = useState(0);
-  const [hold, setHold] = useState(false);
-  useEffect(() => {
-    document.documentElement.dataset.hero = "night";
-    return () => delete document.documentElement.dataset.hero;
-  }, []);
-  useEffect(() => {
-    if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const t = setInterval(() => setI((k) => (k + 1) % COVER.length), 5200);
-    return () => clearInterval(t);
-  }, [hold]);
   return (
-    <section className="x-rl" aria-label="Trac:ing 표지">
-      <div className="x-rl__bg" aria-hidden="true">
-        {COVER.map((c, k) => (
-          <img key={c.photo} src={asset(c.photo)} alt="" className={k === i ? "is-on" : ""} style={{ objectPosition: c.pos }} decoding="async" />
-        ))}
-      </div>
-      <div className="x-rl__win">
-        {COVER.map((c, k) => (
-          <img key={c.screen} src={asset(c.screen)} alt={k === i ? c.alt : ""} className={k === i ? "is-on" : ""} decoding="async" />
-        ))}
-        <svg className="x-rl__trace" viewBox="0 0 1440 817" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="2" y="2" width="1436" height="813" rx="40" pathLength="1" />
-        </svg>
-      </div>
-      <div className="x-rl__copy">
-        <h1 className="x-rl__h">
-          You are what you trace,
+    <section className="x-kv x-kv--photo" aria-label="Trac:ing 키 비주얼">
+      <img className="x-kv__img" src={asset('photo/hero.jpg')} alt="아침 햇살 속 화장대에서 탁상 미러를 보는 사용자" fetchpriority="high" />
+      <div className="x-kv__veil" aria-hidden="true" />
+      <div className="x-kv__in">
+        <p className="x-kv__kicker">Trac:ing — Desk Beauty Mirror &amp; App</p>
+        <h1 className="x-kv__title">
+          The Mirror That
           <br />
-          day and night.
+          Remembers Your Day
         </h1>
-        <p className="x-rl__ko">하루를 이어서 기억하는 거울, Trac:ing</p>
-        <div className="x-rl__dots">
-          {COVER.map((c, k) => (
-            <button
-              key={c.n}
-              type="button"
-              className={k === i ? "is-on" : ""}
-              aria-label={`${c.n}. ${c.time}`}
-              aria-pressed={k === i}
-              onClick={() => {
-                setI(k);
-                setHold(true);
-              }}
-            >
-              {c.n}
-            </button>
-          ))}
-          <span className="x-rl__time" aria-live="polite">{COVER[i].time}</span>
-        </div>
+        <p className="x-kv__ko">하루를 이어서 기억하는 거울</p>
       </div>
-      <p className="x-rl__side">
-        <span>Desk Beauty Mirror &amp; App</span>
-        <span>Interaction Design 2026 · 조윤정</span>
+      <p className="x-kv__foot">
+        <span>Interaction Design 2026 · 22565053 조윤정 · 김승언 교수님</span>
       </p>
-      <a className="x-rl__scroll" href="#overview">Scroll for Discover</a>
-      <span className="x-rl__ai">AI concept image · 실촬영 교체 필요</span>
     </section>
   );
 }
@@ -610,13 +546,12 @@ function ProductShot() {
 
 /* ---------------- page ---------------- */
 
-export default function Showing() {
+export default function Appendix() {
   useEffect(() => {
-    document.title = 'Trac:ing — 하루를 이어서 기억하는 거울';
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (id && !id.startsWith('/')) {
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' }));
-    }
+    document.title = 'Trac:ing — Appendix';
+    document.documentElement.dataset.hero = 'light';
+    window.scrollTo(0, 0);
+    return () => delete document.documentElement.dataset.hero;
   }, []);
 
   return (
@@ -624,7 +559,7 @@ export default function Showing() {
       <Header />
 
       {/* COVER -------------------------------------------------- */}
-      <HeroCover />
+      
 
       {/* INDEX ------------------------------------------------------- */}
       <section className="x-index" id="index">
@@ -635,7 +570,7 @@ export default function Showing() {
           <ol className="x-index__list">
             {CHAPTERS.map(([id, n, en]) => (
               <li key={id}>
-                <a href={`#${id}`}>
+                <a href={`#${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ block: "start" }); }}>
                   <span>{n}</span>
                   {en}
                 </a>
@@ -661,54 +596,10 @@ export default function Showing() {
         </Reveal>
       </Chapter>
 
-      <Reveal className="x-keyphoto">
-        <img src={asset('photo/hero.jpg')} alt="아침 햇살 속 화장대에서 탁상 미러를 보는 사용자" loading="lazy" decoding="async" />
-        <AiTag />
-      </Reveal>
-      <Sub label="Product · 책상 위에 두는, 1m 거리의 거울">탁상형 디스플레이 미러입니다. 번호를 눌러 부위별 역할을 확인해 보세요.</Sub>
-      <section className="x-band x-band--plain">
-        <Annotated src="photo/product.jpg" alt="탁상형 뷰티 미러 제품 이미지 (AI 콘셉트)" label="제품 구성" pins={PRODUCT_PINS} ratio="1600 / 1200" aiTag />
-      </section>
-      <ProductShot />
-
       <Sub label="Screen Anatomy · HOME">아침 08:10의 홈 화면입니다. 번호를 누르거나 목록 위에 올리면 해당 영역이 강조됩니다.</Sub>
       <section className="x-band x-band--plain">
         <Annotated src="home.png" alt="미러 홈 화면" label="홈 화면 구성" pins={HOME_PINS} />
       </section>
-      <Sub label="Concept Film">서비스 전체를 30초 안에 보여 주는 영상이 들어갈 자리입니다.</Sub>
-      <div className="x-wrap">
-        <VideoSlot
-          no="01"
-          title="Concept Film — 하루를 이어서 기억하는 거울"
-          len="30초"
-          purpose="쇼잉 도입부에서 ‘아침 기록 → 저녁 관리 → 다음 날 루틴’의 순환을 한 번에 보여 줍니다."
-          shots={['08:10 거울 앞에 서면 홈 화면이 켜짐', '행동 한 줄을 따라 메이크업, 5분 전 음성 알림', '21:40 세안 후 스캔, 겹친 원 결과', '다음 날 아침 바뀐 루틴(07:49 시작)으로 시작']}
-        />
-      </div>
-
-      {/* 02 PROBLEM -------------------------------------------------- */}
-      <Chapter id="problem" title="시간이 없는 아침, 기억나지 않는 저녁" lead="화장은 화장대로, 관리는 관리대로 따로 놉니다. 그래서 하루에 세 번, 같은 질문이 생깁니다.">
-        <ol className="x-q">
-          {QUESTIONS.map(([t, q], k) => (
-            <Reveal as="li" key={q} delay={k * 80}>
-              <span className="x-q__n">Q{k + 1}</span>
-              <span className="x-q__t">{t}</span>
-              <span className="x-q__q">{q}</span>
-            </Reveal>
-          ))}
-        </ol>
-      </Chapter>
-
-      <section className="x-stats">
-        {STATS.map(([v, l, src], k) => (
-          <Reveal className="x-stat" key={v} delay={k * 120}>
-            <b className="x-stat__v">{v}</b>
-            <span className="x-stat__l">{l}</span>
-            <span className="x-stat__src">{src}</span>
-          </Reveal>
-        ))}
-      </section>
-
       {/* 03 TARGET --------------------------------------------------- */}
       <Chapter
         id="target"
@@ -846,7 +737,7 @@ export default function Showing() {
       </Chapter>
 
       {/* 06 EXPERIENCE FLOW (UX) ----------------------------------- */}
-      <Chapter id="flow" title="하루가 여섯 단계로 한 바퀴 돈다" lead="아침(Day)에 시작한 기록이 저녁(Night)의 확인과 관리로, 그 결과가 다음 날(Next) 루틴으로 돌아옵니다. 다음 장에서 각 단계를 실제 화면으로 눌러 볼 수 있습니다.">
+      <Chapter id="flow" title="하루가 여섯 단계로 한 바퀴 돈다" lead="아침(Day)에 시작한 기록이 저녁(Night)의 확인과 관리로, 그 결과가 다음 날(Next) 루틴으로 돌아옵니다. 각 단계는 본편에서 실제 화면으로 눌러 볼 수 있습니다.">
         <Reveal className="x-loop">
           <div className="x-loop__phases" aria-hidden="true">
             <span style={{ gridColumn: '1 / span 3' }}>Day</span>
@@ -867,127 +758,25 @@ export default function Showing() {
       </Chapter>
 
       {/* 07 KEY FEATURES (UI) -------------------------------------- */}
-      <Chapter id="features" title="네 장면으로 보는 하루" lead="각 장면은 사용 전 → 조작 → 화면 변화 → 결과 순서로 구성했습니다. 화면 위 파란 테두리(TAP)를 누르면 실제 버튼처럼 다음 화면으로 넘어갑니다.">
-        <FeatureSlides />
-      </Chapter>
+      <Chapter id="features" title="화면을 자세히 보기" lead="본편의 체험에 나온 화면을 영역별로 설명합니다.">
+        </Chapter>
 
-      <Cover id="morning" n="1" en="Morning" tone="morning" title="Fit Time & Follow" ko="출근 시간에 맞춰, 거울이 먼저 켜진다" photo="photo/morning.jpg" photoAlt="거울을 보며 광대 위쪽에 블러셔를 두드리는 사용자" />
-      <Sub label="08:10 · 시계를 보지 않아도 되는 아침">거울이 시간과 순서를 챙기고, 사용자는 따라 하기만 합니다. 어디를 몇 번 보정했는지도 함께 기록됩니다.</Sub>
-      <section className="x-band x-band--morning">
-        <FlowDemo steps={MORNING_STEPS} label="아침 메이크업 흐름" variant="cinema" />
-      </section>
       <Sub label="Screen Anatomy · Make Up">메이크업 진행 화면은 핵심 정보 3가지(행동 · 위치 · 제품)만 얼굴 가까이에 둡니다.</Sub>
       <section className="x-band x-band--plain">
         <Annotated src="makeup.png" alt="메이크업 진행 화면" label="메이크업 화면 구성" pins={MAKEUP_PINS} />
       </section>
-      <div className="x-wrap x-wrap--gap">
-        <VideoSlot
-          no="02"
-          title="Morning — 시간에 맞춘 메이크업 안내"
-          len="15초"
-          purpose="실제 사용자가 거울의 안내를 따라 화장하는 장면으로 Fit Time · Follow를 보여 줍니다."
-          note="UI 안의 ‘가이드 영상’ 패널에 들어갈 단계별 시범 클립(세로형 약 4:5)도 함께 필요합니다."
-          shots={['출근 준비 중 거울 앞에 앉음 · 08:10 홈 화면', '“광대 위쪽에 가볍게 두드려요” 한 줄을 보며 블러셔', '“화장 종료 5분 전이에요” 음성 알림', '결과 체크 화면 · 보정 부위 1곳 표시']}
-        />
-      </div>
-
-      <Cover id="connect" n="2" en="Connect" tone="connect" title="Morning to Night" ko="아침의 기록이 저녁으로 넘어간다" art={<span className="x-arc" />} />
-      <Sub label="13시간 뒤 · 기록이 출발점이 되는 저녁">아침에 쓴 제품, 보정한 부위, 쿠션 유지 시간이 저녁 피부 확인의 출발점이 됩니다. 기록을 눌러 저녁 화면에 어떻게 반영되는지 확인해 보세요.</Sub>
-      <section className="x-band x-band--connect">
-        <ConnectDemo />
-      </section>
-
-      <Cover
-        id="night"
-        n="3"
-        en="Night"
-        tone="night"
-        photo="photo/night.jpg"
-        photoAlt="세안 후 탁상 미러 앞에서 피부 스캔을 받는 사용자"
-        title="Check & Care"
-        ko="부위별로 재고, 겹친 원으로 읽는다"
-        art={
-          <span className="x-rings">
-            <i />
-            <i />
-            <i />
-          </span>
-        }
-      />
-      <Sub label="21:40 · 숫자보다 먼저 읽히는 피부">원의 크기는 범위를, 겹침은 진행 정도를, 색은 고민의 종류를 뜻합니다. 고민 부위를 누르면 오늘의 목표와 관리 코스로 이어집니다.</Sub>
-      <section className="x-band x-band--night">
-        <FlowDemo steps={NIGHT_STEPS} label="저녁 피부 스캔 흐름" variant="cinema" />
-        <ul className="x-legend">
-          <li>
-            <span className="x-legend__dots" aria-hidden="true">
-              <i />
-              <i className="lg" />
-            </span>
-            <b>Size = Range</b>
-            <span>넓을수록 커지는 원</span>
-          </li>
-          <li>
-            <span className="x-legend__dots is-overlap" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <b>Overlap = Duration</b>
-            <span>오래될수록 겹쳐 진해짐</span>
-          </li>
-          <li>
-            <span className="x-legend__dots is-warm" aria-hidden="true">
-              <i />
-              <i className="blue" />
-            </span>
-            <b>Color = Concern</b>
-            <span>고민 종류마다 다른 색 (화면 기준)</span>
-          </li>
-        </ul>
-      </section>
+      
 
       <Sub label="Screen Anatomy · Scan Result">결과 화면은 왼쪽에 겹친 원(얼굴 위), 오른쪽에 수치와 관리 순서(얼굴 밖)로 나눴습니다.</Sub>
       <section className="x-band x-band--plain">
         <Annotated src="scan-result.png" alt="피부 스캔 결과 화면" label="스캔 결과 화면 구성" pins={SCAN_PINS} />
       </section>
-      <div className="x-wrap x-wrap--gap">
-        <VideoSlot
-          no="03"
-          title="Night — 세안 후 부위별 피부 스캔"
-          len="15초"
-          purpose="퇴근 후 세안한 사용자가 스캔을 받고, 겹친 원으로 결과를 읽는 장면으로 Check · Care를 보여 줍니다."
-          shots={['21:40 세안 후 거울 앞 · 얼굴을 틀에 맞춤', '볼 → T존 → 턱 순서로 측정되는 화면', '겹친 원 결과에서 볼 영역을 터치', '수분 앰플부터 6분 관리 코스 시작']}
-        />
-      </div>
+      
 
-      <Cover
-        id="tomorrow"
-        n="4"
-        en="Tomorrow"
-        tone="tomorrow"
-        title="Review & Routine"
-        ko="쌓인 기록이 내일 아침을 바꾼다"
-        art={
-          <span className="x-bars">
-            {[38, 46, 41, 55, 62, 70, 78].map((h, k) => (
-              <i key={k} style={{ height: `${h}%` }} />
-            ))}
-          </span>
-        }
-      />
-      <Sub label="Skin Change · 14일, 볼 수분 32 → 58">같은 부위를 같은 거리와 조명에서 매일 기록하기 때문에, 변화를 사진과 수치로 나란히 비교할 수 있습니다. 사진이나 슬라이더로 기간을 바꿔 보세요.</Sub>
-      <section className="x-band x-band--plain">
-        <SkinChange />
-      </section>
       <Sub label="Review · 쌓이면 보이는 변화">기록이 쌓이면 피부가 실제로 어떻게 바뀌었는지 숫자로 보입니다. 영역을 눌러 확대해 보세요.</Sub>
       <section className="x-band x-band--tomorrow">
         <ZoomView src="change.png" alt="변화 화면 · 피부 지수 7주 추이와 피부 나이" regions={CHANGE_REGIONS} />
       </section>
-      <Sub label="Routine · 결과가 내일의 루틴으로">변화 결과는 AI 제안이 되어 내일 아침 루틴에 반영됩니다. ‘추가’와 ‘저장’을 차례로 눌러 보세요.</Sub>
-      <section className="x-band x-band--tomorrow">
-        <FlowDemo steps={ROUTINE_STEPS} label="루틴 조정 흐름" variant="cinema" />
-      </section>
-
       {/* 08 MIRROR × MOBILE ---------------------------------------- */}
       <Chapter id="sync" title="거울은 안내하고, 폰은 이어 받는다" lead="화장품을 든 손으로는 거울을 만지기 어렵습니다. 거울은 얼굴 앞에서 안내와 측정을, 폰은 루틴 선택·리모컨·기록 수신을 맡습니다. 오른쪽 폰 화면을 직접 눌러 보세요.">
         <PhotoSplit
@@ -1001,20 +790,9 @@ export default function Showing() {
         />
         <div className="x-sync">
           <SyncDemo />
-          <VideoSlot
-            no="04"
-            title="Mirror × Mobile — 폰으로 이어 받는 거울"
-            len="10초"
-            purpose="손에 화장품을 든 상태에서 폰으로 거울을 조작하는 장면으로 두 기기의 역할 분담을 보여 줍니다."
-            shots={['폰에서 아침 루틴을 고르고 ‘거울로 보내기’', '거울에 안내가 시작되고 폰은 리모컨으로 전환', '폰에서 ‘다음’ · ‘+1분’ 조작', '완료 기록이 폰에 도착']}
-          />
-          <p className="note-req">추가 자료 필요 · 거울과 앱의 첫 연결(페어링), 연결이 끊겼을 때의 화면은 기획서·UI에 없어 다루지 않았습니다.</p>
+          
+          
         </div>
-      </Chapter>
-
-      {/* 09 HOW TO USE ------------------------------------------- */}
-      <Chapter id="use" title="놓고, 따라 하고, 재고, 이어 간다" lead="처음 설치부터 다음 날 아침까지, 사용 순서를 네 단계로 정리했습니다.">
-        <HowToUse />
       </Chapter>
 
       {/* 10 UI GUIDELINE ------------------------------------------- */}
@@ -1064,15 +842,10 @@ export default function Showing() {
         </div>
       </Chapter>
 
-      {/* 10 SCREENS ------------------------------------------------- */}
-      <Chapter id="spec" title="자주 묻는 질문과 제품 사양" lead="기획서와 화면 설계에서 정한 내용만 적었습니다. 정해지지 않은 항목은 ‘추가 자료 필요’로 표시했습니다.">
-        <SpecFaq />
-      </Chapter>
-
-      <section className="x-screens" id="screens" data-chapter="12  Screens">
+      <section className="x-screens" id="screens" data-chapter="I  Screens">
         <Reveal className="x-screens__head">
           <p className="x-ch__no">
-            <span>12</span>Screens
+            <span>I</span>Screens
           </p>
           <p className="x-screens__title">Mirror 8 · App 8</p>
           <p className="x-screens__ko">하루의 순서대로. 앱 화면은 실제로 눌러 볼 수 있습니다.</p>
@@ -1099,26 +872,6 @@ export default function Showing() {
       </section>
 
       {/* CLOSING ---------------------------------------------------- */}
-      <section className="x-end">
-        <div className="x-hero__sky x-hero__sky--dusk" aria-hidden="true" />
-        <Reveal className="x-end__in">
-          <p className="x-end__title">See You Tomorrow Morning.</p>
-          <p className="x-hero__ko">매일 이어지는 거울, Trac:ing</p>
-        </Reveal>
-      </section>
-
-      <section className="x-film">
-        <VideoSlot
-          no="05"
-          title="Usage Film — 실제 사용 장면"
-          len="30~45초"
-          ratio="21 / 9"
-          ratioLabel="21:9"
-          purpose="쇼잉 마무리. 실제 공간(욕실 · 화장대)의 탁상 미러와 함께 하루 전체의 사용 장면을 보여 줍니다."
-          shots={['아침: 탁상 위 미러, 출근 준비', '낮: 폰으로 기록 확인', '밤: 세안 후 스캔과 관리', '다음 날 아침: 같은 자리, 바뀐 루틴']}
-        />
-      </section>
-
       <footer className="x-credit">
         <p className="x-credit__logo">
           Trac<span>:</span>ing
@@ -1150,7 +903,7 @@ export default function Showing() {
           </div>
         </dl>
         <a className="x-credit__top" href="#top">
-          Back to top ↑
+          ← 본편으로
         </a>
       </footer>
     </div>

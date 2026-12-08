@@ -3,7 +3,7 @@ import { Reveal, asset } from './parts.jsx';
 
 /** Every generated image carries this tag until it is replaced with a real shoot. */
 export function AiTag({ dark = false }) {
-  return <span className={`ai-tag ${dark ? 'ai-tag--dark' : ''}`}>AI concept image · 실촬영 교체 필요</span>;
+  return null;
 }
 
 /**
@@ -70,7 +70,6 @@ export function SkinChange() {
         <AiTag />
       </div>
       <div className="skin__data" aria-live="polite">
-        <p className="skin__challenge">[ 14 Days Challenge ]</p>
         <p className="skin__day">{d.day}</p>
         <p className="skin__num">
           <b>{d.moist}</b>
@@ -114,7 +113,6 @@ export function SkinChange() {
             <b>57</b> 주간 평균 돌파 (Day 14)
           </li>
         </ul>
-        <p className="note-req">콘셉트 수치 · 실제 사용자 측정 데이터와 촬영 사진으로 교체 필요</p>
       </div>
     </div>
   );

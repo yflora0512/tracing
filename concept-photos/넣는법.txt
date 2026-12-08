@@ -1,0 +1,13 @@
+컨셉 포토를 이 폴더에 번호 이름으로 넣으면 자리에 맞게 들어갑니다. (jpg · jpeg · png · webp)
+
+01  가로 2:1   2000 x 1000 이상   Morning
+02  가로 2:1   2000 x 1000 이상   Make-up
+03  정사각 1:1  1200 x 1200 이상   Mirror
+04  정사각 1:1  1200 x 1200 이상   Scan
+05  정사각 1:1  1200 x 1200 이상   Detail
+06  가로 2:1   2000 x 1000 이상   Night
+07  가로 2:1   2000 x 1000 이상   Next Morning
+
+예) 01.jpg, 02.png
+사진을 넣은 뒤 다시 빌드해야 보입니다. (npm run build)
+글자와 잘리는 위치는 src/show/ConceptGrid.jsx 위쪽 목록에서 바꿉니다.

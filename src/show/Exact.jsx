@@ -91,7 +91,7 @@ export function Part({ y0, y1, tiles, skip, still, imgs = [], children, classNam
         const gi = pickGroup(groups, m.y, m.h);
         const g = m.g || (gi < 0 ? undefined : `${y0}-${gi}`); // m.g: 여러 이미지를 한 묶음으로 같이 띄울 때
         const style = { left: k(m.x), top: k(m.y - y0), width: k(m.w), height: k(m.h), borderRadius: m.r ? k(m.r) : undefined };
-        const cls = m.scrub ? "x-abs x-scrub" : m.text ? "x-abs x-rise" : "x-abs x-img";
+        const cls = m.scrub ? "x-abs x-scrub" : m.text ? "x-abs x-rise" : m.still ? "x-abs" : "x-abs x-img"; // m.still: 처음부터 떠 있음(흰 바탕 위에서 떠오르면 깜박여 보이는 사진)
         if (m.render) return <span key={m.key || m.src} style={{ display: "contents" }}>{m.render(style, cls, g)}</span>;
         return <img key={m.src} className={cls} src={asset(`x2/ov/${m.src}`)} alt={m.alt || ""} style={style} data-g={m.scrub ? undefined : g} loading="lazy" decoding="async" />;
       })}

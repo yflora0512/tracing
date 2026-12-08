@@ -224,3 +224,23 @@
 @keyframes x-hlogo-trace { to { stroke-dashoffset: 0; } }
 @keyframes x-hlogo-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .x-hlogo path { animation: none !important; stroke-dashoffset: 0; fill-opacity: 1; } }
+/* 피부 변화 화면 (Motion.jsx ChangeShow) — 좌표는 화면(1151×653) 기준 */
+.x-chg { position: absolute; inset: 0; font-family: 'Pretendard Variable', Pretendard, sans-serif; }
+.x-chg__bg, .x-chg__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.x-chg__svg { overflow: visible; }
+.x-chg__pill { position: absolute; top: calc(114.5 * var(--k)); height: calc(25.8 * var(--k)); border-radius: 999px; background: #fff; transition: left 0.55s cubic-bezier(0.65, 0, 0.35, 1), width 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+.x-chg__tab { position: absolute; top: calc(114.5 * var(--k)); height: calc(25.8 * var(--k)); line-height: calc(25.8 * var(--k)); text-align: center; font-size: calc(11.19 * var(--k)); font-weight: 400; color: #666; transition: color 0.4s ease, font-weight 0.4s ease; }
+.x-chg__tab.is-on { color: #222; font-weight: 500; }
+.x-chg__lab, .x-chg__val { position: absolute; white-space: pre; transition: left 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+.x-chg__lab { top: calc(197.6 * var(--k)); font-size: calc(11.19 * var(--k)); line-height: calc(13 * var(--k)); color: #666; }
+.x-chg__val { top: calc(212.2 * var(--k)); height: calc(29 * var(--k)); overflow: hidden; font-size: calc(23.98 * var(--k)); line-height: calc(28.77 * var(--k)); font-weight: 300; color: #222; }
+.x-chg__val.is-blue { color: #3e8ede; }
+.x-chg__val b { display: block; font-weight: inherit; animation: x-chg-num 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes x-chg-num { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
+.x-chg__col { transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1); }
+.x-chg__gline, .x-chg__bline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.x-chg__gline { stroke: #9e9e9e; stroke-width: 1.49; }
+.x-chg__bline { stroke: #222; stroke-width: 1.86; }
+.x-chg__card { position: absolute; top: calc(521.9 * var(--k)); width: calc(151.1 * var(--k)); height: calc(79.9 * var(--k)); border-radius: calc(16 * var(--k)); background: rgb(255 255 255 / 0.55); box-shadow: inset 0 0 0 calc(0.8 * var(--k)) rgb(255 255 255 / 0.9); transition: left 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
+.x-chg__cards { position: absolute; left: calc(57.5 * var(--k)); top: calc(505.1 * var(--k)); width: calc(623.4 * var(--k)); height: calc(96.7 * var(--k)); display: block; }
+@media (prefers-reduced-motion: reduce) { .x-chg *, .x-chg__val b { transition: none !important; animation: none !important; } }

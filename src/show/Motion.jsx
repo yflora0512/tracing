@@ -5,6 +5,7 @@ import { PersonaExact } from './Persona.jsx';
 import { Part, Text } from './Exact.jsx';
 import { asset } from './parts.jsx';
 import DATA, { TICKS, DIAL_DY, DOTS, PN } from './exactData.js';
+import { CHG_COLS, CHG_GX, CHG_BX, CHG_PTS, CHG_TABS, CHG_NUM, CHG_CARD_X } from './changeData.js';
 
 /* Figma 517:24570 좌표 그대로 둔 채 원래 모션을 다시 얹는다.
    - 페르소나: DAY 자리에서 화면에 고정되어 스크롤하면 NIGHT로 전환, 끝나면 NIGHT 자리에 놓인다.
@@ -762,5 +763,125 @@ export function HeroLogo() {
       <path className="x-hlogo__stem" pathLength="1" d="M378.855 197.663V116.293H398.129V197.663H378.855Z" />
       <path className="x-hlogo__idot" pathLength="1" d="M378.855 106.245V86.478H398.129V106.245H378.855Z" />
     </svg>
+  );
+}
+
+/* ── 피부 변화 화면 (시안 22:3192 → 63:5435 → 72:965 → 68:6062: 전체 → 이마 → 볼 → 턱) ──
+   스크롤하지 않아도 보이는 동안 계속 그 자리에서 바뀐다.
+   배경은 그래프 칸·선·점, 탭, 숫자, 아래 카드 선택 표시를 뺀 시안(change-bg). 그 위에 직접 그려서
+   칸 묶음은 왼쪽부터 차르르 위아래로 미끄러지고, 선과 점은 같은 물결로 따라 움직이며,
+   탭의 흰 바탕과 아래 카드 선택 표시가 옆으로 미끄러지고, 숫자는 살짝 올라오며 바뀐다. */
+const CHG_HOLD = 1500; // 한 장면이 머무는 시간
+const CHG_DUR = 650; // 한 점이 움직이는 시간
+const CHG_LAG = 14; // 왼쪽 → 오른쪽으로 번지는 간격(점 하나당 ms)
+const chgEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+export function ChangeShow({ style, cls, g }) {
+  const [s, setS] = useState(0);
+  const [on, setOn] = useState(false);
+  const ref = useRef(null);
+  const gLine = useRef(null);
+  const bLine = useRef(null);
+  const gDots = useRef([]);
+  const bDots = useRef([]);
+  const cur = useRef({ g: [...CHG_PTS[0].g], b: [...CHG_PTS[0].b] });
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setTimeout(() => setS((v) => (v + 1) % 4), CHG_HOLD);
+    return () => clearTimeout(t);
+  }, [s, on]);
+  /* 선·점: 시작 값에서 목표 값으로, 왼쪽 점부터 조금씩 늦게 출발 */
+  useEffect(() => {
+    const from = { g: [...cur.current.g], b: [...cur.current.b] };
+    const to = CHG_PTS[s];
+    const paint = () => {
+      const G = cur.current.g;
+      const B = cur.current.b;
+      gLine.current?.setAttribute("points", CHG_GX.map((x, i) => `${x},${G[i]}`).join(" "));
+      bLine.current?.setAttribute("points", [`${CHG_GX[18]},${G[18]}`, ...CHG_BX.map((x, i) => `${x},${B[i]}`)].join(" "));
+      G.forEach((y, i) => gDots.current[i]?.setAttribute("cy", y));
+      B.forEach((y, i) => bDots.current[i]?.setAttribute("cy", y));
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cur.current = { g: [...to.g], b: [...to.b] };
+      paint();
+      return undefined;
+    }
+    let raf = 0;
+    let t0;
+    const step = (ms) => {
+      t0 ??= ms;
+      const el = ms - t0;
+      let done = true;
+      const mix = (a, b, i) => {
+        const k = Math.min(1, Math.max(0, (el - i * CHG_LAG) / CHG_DUR));
+        if (k < 1) done = false;
+        return a + (b - a) * chgEase(k);
+      };
+      cur.current.g = from.g.map((a, i) => mix(a, to.g[i], i));
+      cur.current.b = from.b.map((a, i) => mix(a, to.b[i], i + 19));
+      paint();
+      if (!done) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [s]);
+  const num = CHG_NUM[s];
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <div className="x-chg" role="img" aria-label={`피부 변화 화면 · ${CHG_TABS[s][0]}: 최고 ${num.hi}, 최저 ${num.lo}, 최근 4주 변화 ${num.ch}`}>
+        <img className="x-chg__bg" src={asset("x2/ov/change-bg.jpg")} alt="" loading="lazy" decoding="async" />
+        {/* 탭 */}
+        <i className="x-chg__pill" style={{ left: k(CHG_TABS[s][1]), width: k(CHG_TABS[s][2]) }} aria-hidden="true" />
+        {CHG_TABS.map(([t, x, w], i) => (
+          <span key={t} className={`x-chg__tab${i === s ? " is-on" : ""}`} style={{ left: k(x), width: k(w) }} aria-hidden="true">
+            {t}
+          </span>
+        ))}
+        {/* 숫자 줄 */}
+        <span className="x-chg__lab" style={{ left: k(57.5) }} aria-hidden="true">최고</span>
+        <span className="x-chg__lab" style={{ left: k(num.x2) }} aria-hidden="true">최저</span>
+        <span className="x-chg__lab" style={{ left: k(num.x3) }} aria-hidden="true">최근 4주 변화</span>
+        {[["hi", 57.5], ["lo", num.x2], ["ch", num.x3]].map(([key, x]) => (
+          <span key={key} className={`x-chg__val${key === "ch" ? " is-blue" : ""}`} style={{ left: k(x) }} aria-hidden="true">
+            <b key={s}>{num[key]}</b>
+          </span>
+        ))}
+        {/* 그래프 */}
+        <svg className="x-chg__svg" viewBox="0 0 1151 653" aria-hidden="true">
+          <defs>
+            <clipPath id="x-chg-clip">
+              <rect x="84" y="269.1" width="597" height="164" />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#x-chg-clip)">
+            {CHG_COLS.map(([x, blue, ops, tops], c) => (
+              <g key={x} className="x-chg__col" style={{ transform: `translateY(${tops[s] - tops[0]}px)`, transitionDelay: `${c * 18}ms` }}>
+                {ops.map((o, j) => (
+                  <rect key={j} x={x} y={tops[0] + 20.5 * j} width="21.48" height="19.02" rx="2.24" fill={blue ? "#3e8ede" : "#9e9e9e"} fillOpacity={o} />
+                ))}
+              </g>
+            ))}
+          </g>
+          <polyline ref={gLine} className="x-chg__gline" points={CHG_GX.map((x, i) => `${x},${CHG_PTS[0].g[i]}`).join(" ")} />
+          <polyline ref={bLine} className="x-chg__bline" points={[`${CHG_GX[18]},${CHG_PTS[0].g[18]}`, ...CHG_BX.map((x, i) => `${x},${CHG_PTS[0].b[i]}`)].join(" ")} />
+          {CHG_GX.map((x, i) => (
+            <circle key={`g${x}`} ref={(el) => (gDots.current[i] = el)} cx={x} cy={CHG_PTS[0].g[i]} r="2.24" fill="#9e9e9e" />
+          ))}
+          {CHG_BX.map((x, i) => (
+            <circle key={`b${x}`} ref={(el) => (bDots.current[i] = el)} cx={x} cy={CHG_PTS[0].b[i]} r="2.98" fill="#222" />
+          ))}
+        </svg>
+        {/* 아래 지표 카드 선택 표시 */}
+        <i className="x-chg__card" style={{ left: k(CHG_CARD_X[s]) }} aria-hidden="true" />
+        {/* 카드 안 원·글자는 선택 표시 위에 */}
+        <img className="x-chg__cards" src={asset("x2/ov/change-cards.png")} alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
   );
 }

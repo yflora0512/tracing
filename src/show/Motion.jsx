@@ -499,3 +499,41 @@ export function Motif({ y }) {
     </div>
   );
 }
+
+/* ── Personalized Care 겹친 원 (시안 22:3827 카드 + 22:3829 Group 186, 카드 90,24407 500×500) ──
+   LOW → HIGH: 옅은 층(위)부터 한 장씩 내려와 겹쳐 쌓이고, 아래로 갈수록 진해진다. 왼쪽 점선 눈금이 함께 그어진다.
+   화면에 들어오면 재생, 화면 아래로 다시 내려가면 처음 상태로. */
+const LAYERS = [
+  [24503, 0.1],
+  [24563, 0.15],
+  [24607, 0.2],
+  [24661, 0.3],
+  [24699, 0.5],
+];
+const LY = 24407;
+export function LayerStack({ y0 }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.classList.add("is-in");
+      else if (e.boundingClientRect.top > window.innerHeight) el.classList.remove("is-in");
+    }, { rootMargin: "0px 0px -20% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="x-layer" ref={ref} role="img" aria-label="겹친 원 — 아래로 갈수록 진하고 많이 겹친 상태(LOW에서 HIGH)" style={{ left: k(90), top: k(LY - y0), width: k(500), height: k(500) }}>
+      <svg viewBox={`90 ${LY} 500 500`} aria-hidden="true">
+        <rect x="90" y={LY} width="500" height="500" rx="20" fill="#fff" fillOpacity="0.3" />
+        <line className="x-layer__axis" x1="187" y1="24557" x2="187" y2="24779" stroke="#8b8b8b" strokeWidth="0.6" strokeDasharray="1.2 1.2" pathLength="222" />
+        <circle className="x-layer__end" cx="187" cy="24779" r="1.8" fill="#8b8b8b" />
+        {LAYERS.map(([y, a], i) => (
+          <ellipse key={y} className="x-layer__e" style={{ "--i": i, "--dy": k(LAYERS[0][0] - y) }} cx="375" cy={y + 54} rx="135" ry="54" fill="#3e8ede" fillOpacity={a} />
+        ))}
+      </svg>
+      <b style={{ left: k(80), top: k(24525 - LY) }}>LOW</b>
+      <b style={{ left: k(80), top: k(24790 - LY) }}>HIGH</b>
+    </div>
+  );
+}

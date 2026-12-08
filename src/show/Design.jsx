@@ -5,7 +5,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -44,7 +44,6 @@ const IB = [
   ov('g2', '최근 4주 수분 그래프 · 중간 고점 후 하락', { scrub: true }),
   ov('g3', '최근 4주 수분 그래프 · 하락 후 반등', { scrub: true }),
   ov('scan-ready', '피부 스캔 준비 화면'),
-  ov('layer', '겹친 원 — 아래로 갈수록 진하고 많이 겹친 상태(LOW에서 HIGH)'),
   ov('scan-result', '피부 스캔 결과 화면'),
   ov('change', '피부 변화 화면'),
   ov('routine', '루틴 설정 화면'),
@@ -96,6 +95,8 @@ export default function Design() {
         {/* 점심·저녁 다이얼 (아침은 위 Screens) */}
         <Dials y0={B2} from={1} />
         {/* 피부 변화 그래프: 시안 1:2313 (800, 26674, 1030×505) */}
+        {/* Personalized Care 겹친 원: 한 장씩 내려와 겹쳐 쌓인다 */}
+        <LayerStack y0={B2} />
         <SkinGraph x={800} y={26674 - B2} s={1030 / 1158} />
       </Part>
     </div>

@@ -1019,8 +1019,12 @@ export function HomeShow({ style, cls, g }) {
         <img className="x-hm__bg" src={asset("x2/ov/home/bg.jpg")} alt="" loading="lazy" decoding="async" />
         <i className="x-hm__ring" style={{ left: k(hx), top: k(hy), width: k(hw), height: k(hw) }} aria-hidden="true" />
         <img className="x-hm__home" src={asset("x2/ov/home/home.png")} alt="" style={{ left: k(hx), top: k(hy), width: k(hw), height: k(hw) }} loading="lazy" decoding="async" />
-        {img("alert", "x-hm__slide", 0.35)}
-        {img("arr", "x-hm__slide", 0.42)}
+        {/* 알림: 바 자체가 제자리에서 톡 떨어지듯 도착하고(살짝 튕김 + 빛 번짐), 글자가 뒤따른다 */}
+        <div className="x-hm__alert" style={{ left: k(725.7), top: k(89), width: k(303.7), height: k(43.2) }}>
+          <img src={asset("x2/ov/home/bar.png")} alt="" loading="lazy" decoding="async" />
+          <img className="x-hm__atxt" src={asset("x2/ov/home/alert.png")} alt="" style={{ left: k(740.1 - 725.7), top: k(101.7 - 89), width: k(176.6), height: k(17.6) }} loading="lazy" decoding="async" />
+          <img className="x-hm__atxt" src={asset("x2/ov/home/arr.png")} alt="" style={{ left: k(1010.1 - 725.7), top: k(102.5 - 89), width: k(5), height: k(16) }} loading="lazy" decoding="async" />
+        </div>
         {img("ftitle", "x-hm__up", 0.4)}
         {img("farea", "x-hm__wipe", 0.5)}
         {img("fline", "x-hm__wipe", 0.4)}

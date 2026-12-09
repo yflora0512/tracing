@@ -897,7 +897,7 @@ const SR = {
   halo: [993.4, 170.7, 14.5, 17.3], goal: [997.2, 174.5, 9.6, 9.6], glab: [974.9, 145.8, 32.9, 27],
 };
 const SR_AREAS = ["a1", "a2", "a5", "a3", "a4"]; // 볼 → 반대쪽 볼 → T존 순서로 퍼진다
-const SR_SHOW = 4000; // 다 뜬 채 머무는 시간까지
+const SR_SHOW = 4800; // 다 뜬 채 머무는 시간까지(관리 코스가 두 번째 제품으로 넘어간 뒤 잠시 머문다)
 const SR_GAP = 700; // 사라진 뒤 다시 시작하기까지
 
 export function ScanDone({ style, cls, g }) {
@@ -956,6 +956,18 @@ export function ScanDone({ style, cls, g }) {
         {img("goal", "x-sr__pop", 1.4)}
         {img("glab", "x-sr__lab", 1.55)}
         <b className="x-sr__num" ref={num} aria-hidden="true">60</b>
+        {/* 관리 코스: 그래프가 다 그려진 뒤 두 번째 제품(갈바닉 디바이스)으로 넘어간다 */}
+        <div className="x-sr__car" aria-hidden="true">
+          <div className="x-sr__track">
+            {["c1", "c2", "c3"].map((c, i) => (
+              <img key={c} src={asset(`x2/ov/sr/${c}.png`)} alt="" style={{ left: k(246.2 * i) }} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </div>
+        <i className="x-sr__dot is-a" aria-hidden="true" />
+        <i className="x-sr__dot is-b" aria-hidden="true" />
+        <i className="x-sr__dot is-c" aria-hidden="true" />
+        <span className="x-sr__btn">피부 기록 저장</span>
       </div>
     </div>
   );

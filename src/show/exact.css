@@ -262,4 +262,16 @@
 .x-sr:not(.is-on) .x-sr__wipe, .x-sr:not(.is-on) .x-sr__fill { opacity: 0; }
 .x-sr__num { position: absolute; left: calc(747.3 * var(--k)); top: calc(131.9 * var(--k)); font: 300 calc(27.17 * var(--k)) / calc(32 * var(--k)) 'Pretendard Variable', Pretendard, sans-serif; color: #222; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.35s ease; }
 .x-sr.is-on .x-sr__num { opacity: 1; transition: opacity 0.3s ease 0.55s; }
-@media (prefers-reduced-motion: reduce) { .x-sr__l, .x-sr__num { transition: none !important; } }
+.x-sr__car { position: absolute; left: calc(744.1 * var(--k)); top: calc(315.1 * var(--k)); width: calc(284.5 * var(--k)); height: calc(215.3 * var(--k)); overflow: hidden; }
+.x-sr__track { position: absolute; inset: 0; transition: translate 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+.x-sr__track img { position: absolute; top: 0; width: calc(236.6 * var(--k)); height: calc(211.4 * var(--k)); display: block; max-width: none; }
+.x-sr.is-on .x-sr__track { translate: calc(-246.2 * var(--k)) 0; transition: translate 0.7s cubic-bezier(0.65, 0, 0.35, 1) 2.3s; }
+.x-sr__dot { position: absolute; top: calc(540 * var(--k)); height: calc(4.8 * var(--k)); border-radius: calc(2.4 * var(--k)); transition: left 0.55s cubic-bezier(0.65, 0, 0.35, 1), width 0.55s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.55s; }
+.x-sr__dot.is-a { left: calc(860.8 * var(--k)); width: calc(14.4 * var(--k)); background: #3e8ede; }
+.x-sr__dot.is-b { left: calc(880 * var(--k)); width: calc(4.8 * var(--k)); background: #ddd; }
+.x-sr__dot.is-c { left: calc(889.6 * var(--k)); width: calc(4.8 * var(--k)); background: #ddd; }
+.x-sr.is-on .x-sr__dot { transition-duration: 0.7s; transition-delay: 2.3s; }
+.x-sr.is-on .x-sr__dot.is-a { width: calc(4.8 * var(--k)); background: #ddd; }
+.x-sr.is-on .x-sr__dot.is-b { left: calc(870.4 * var(--k)); width: calc(14.4 * var(--k)); background: #3e8ede; }
+.x-sr__btn { position: absolute; left: calc(845.6 * var(--k)); top: calc(583.5 * var(--k)); width: calc(183.8 * var(--k)); height: calc(40.8 * var(--k)); display: grid; place-items: center; font: 500 calc(13.26 * var(--k)) / 1 'Pretendard Variable', Pretendard, sans-serif; color: #fff; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .x-sr__l, .x-sr__num, .x-sr__track, .x-sr__dot { transition: none !important; } }

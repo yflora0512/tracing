@@ -23,6 +23,7 @@ export function Text({ t, y0, cls = "x-rise", style: extra, g }) {
     width: auto && t.al === 'LEFT' ? undefined : k(t.w),
     textAlign: t.al.toLowerCase(),
     whiteSpace: auto ? 'pre' : 'pre-wrap',
+    wordBreak: t.wb, // wb: 시안처럼 글자 단위로 줄바꿈할 문단만 'normal'
     fontFamily: FAM[first.f],
     fontWeight: WGT[first.w],
     fontSize: k(first.z),

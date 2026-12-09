@@ -972,3 +972,65 @@ export function ScanDone({ style, cls, g }) {
     </div>
   );
 }
+
+/* 거울 홈 화면(Figma 22:2072): 홈 버튼이 눌리면 알림 문구, 오늘의 포커스(문구·그래프), 관심 지표 막대가 한 번에 뜬다.
+   스크롤 없이 그 자리에서 반복. */
+const HM = {
+  home: [1063, 100.9, 41.6, 41.6],
+  alert: [740.1, 101.7, 176.6, 17.6], arr: [1010.1, 102.5, 5, 16],
+  ftitle: [746.5, 186.5, 262.2, 32], farea: [755.3, 255.4, 244.7, 43], fline: [755.2, 254.6, 244.8, 26.3],
+  ftoday: [999.5, 280, 0.8, 18.4], fdot: [995.2, 275.2, 9.6, 9.6], ftip: [943.3, 228.1, 77.4, 58.4],
+  b1: [744.1, 478.9, 32.6, 113.8], b2: [783.2, 485.4, 32.7, 107.3], b3: [822.2, 475.6, 32.7, 117], b4: [861.3, 495.1, 32.7, 97.5],
+  b5: [900.3, 508.1, 32.7, 84.5], b6: [939.4, 521.1, 32.7, 71.5], b7: [978.4, 540.6, 32.7, 52],
+  bdot: [990.7, 536.7, 8, 7.9], btip: [933, 425.3, 89.2, 69.2],
+};
+const HM_SHOW = 4200; // 눌린 뒤 다 뜬 채 머무는 시간까지
+const HM_GAP = 1000; // 비워진 화면으로 있다가 다시 누르기까지
+
+export function HomeShow({ style, cls, g }) {
+  const ref = useRef(null);
+  const [vis, setVis] = useState(false);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVis(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!vis) return setOn(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOn(true);
+    let t = setTimeout(function step() {
+      setOn((v) => {
+        t = setTimeout(step, v ? HM_GAP : HM_SHOW);
+        return !v;
+      });
+    }, 1100); // 화면이 떠오른 뒤 첫 누름
+    return () => clearTimeout(t);
+  }, [vis]);
+  const img = (key, c, d) => {
+    const [x, y, w, h] = HM[key];
+    return <img key={key} className={`x-hm__l ${c}`} src={asset(`x2/ov/home/${key}.png`)} alt="" style={{ left: k(x), top: k(y), width: k(w), height: k(h), "--d": `${d}s` }} loading="lazy" decoding="async" />;
+  };
+  const [hx, hy, hw] = HM.home;
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <div className={`x-hm${on ? " is-on" : ""}`} role="img" aria-label="거울 홈 화면 — 홈을 누르면 '3일째 볼 수분이 줄고 있어요' 알림, 오늘의 포커스 '볼이 계속 건조해요'와 수분 그래프, 관심 지표 막대가 함께 뜬다">
+        <img className="x-hm__bg" src={asset("x2/ov/home/bg.jpg")} alt="" loading="lazy" decoding="async" />
+        <i className="x-hm__ring" style={{ left: k(hx), top: k(hy), width: k(hw), height: k(hw) }} aria-hidden="true" />
+        <img className="x-hm__home" src={asset("x2/ov/home/home.png")} alt="" style={{ left: k(hx), top: k(hy), width: k(hw), height: k(hw) }} loading="lazy" decoding="async" />
+        {img("alert", "x-hm__slide", 0.35)}
+        {img("arr", "x-hm__slide", 0.42)}
+        {img("ftitle", "x-hm__up", 0.4)}
+        {img("farea", "x-hm__wipe", 0.5)}
+        {img("fline", "x-hm__wipe", 0.4)}
+        {img("ftoday", "x-hm__up", 1.2)}
+        {img("fdot", "x-hm__pop", 1.2)}
+        {img("ftip", "x-hm__up", 1.3)}
+        {["b1", "b2", "b3", "b4", "b5", "b6", "b7"].map((b, i) => img(b, "x-hm__bar", 0.4 + i * 0.06))}
+        {img("bdot", "x-hm__pop", 1.15)}
+        {img("btip", "x-hm__up", 1.25)}
+      </div>
+    </div>
+  );
+}

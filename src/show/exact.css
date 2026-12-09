@@ -275,3 +275,24 @@
 .x-sr.is-on .x-sr__dot.is-b { left: calc(870.4 * var(--k)); width: calc(14.4 * var(--k)); background: #3e8ede; }
 .x-sr__btn { position: absolute; left: calc(845.6 * var(--k)); top: calc(583.5 * var(--k)); width: calc(183.8 * var(--k)); height: calc(40.8 * var(--k)); display: grid; place-items: center; font: 500 calc(13.26 * var(--k)) / 1 'Pretendard Variable', Pretendard, sans-serif; color: #fff; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .x-sr__l, .x-sr__num, .x-sr__track, .x-sr__dot { transition: none !important; } }
+/* 거울 홈: 홈 버튼 누름 → 알림·오늘의 포커스·관심 지표가 함께 (반복) */
+.x-hm { position: absolute; inset: 0; overflow: hidden; border-radius: calc(22.38 * var(--k)); }
+.x-hm__bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.x-hm__home, .x-hm__ring { position: absolute; display: block; max-width: none; }
+.x-hm__ring { border-radius: calc(20.8 * var(--k)); box-shadow: 0 0 0 calc(2 * var(--k)) rgb(62 142 222 / 0.5); opacity: 0; }
+.x-hm.is-on .x-hm__home { animation: x-hm-press 0.5s cubic-bezier(0.3, 0, 0.3, 1); }
+.x-hm.is-on .x-hm__ring { animation: x-hm-ring 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s; }
+@keyframes x-hm-press { 30% { scale: 0.84; } 70% { scale: 1.04; } }
+@keyframes x-hm-ring { from { opacity: 1; scale: 0.9; } to { opacity: 0; scale: 1.6; } }
+.x-hm__l { position: absolute; display: block; max-width: none; opacity: 0; transition: opacity 0.35s ease, translate 0s 0.35s, scale 0s 0.35s, clip-path 0s 0.35s; }
+.x-hm__slide { translate: calc(-10 * var(--k)) 0; }
+.x-hm__up { translate: 0 calc(8 * var(--k)); }
+.x-hm__wipe { clip-path: inset(0 100% 0 0); }
+.x-hm__bar { clip-path: inset(100% 0 0 0); }
+.x-hm__pop { scale: 0; }
+.x-hm.is-on .x-hm__l { opacity: 1; translate: 0 0; scale: 1; clip-path: inset(0 0 0 0); }
+.x-hm.is-on .x-hm__slide, .x-hm.is-on .x-hm__up { transition: opacity 0.4s ease var(--d), translate 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d); }
+.x-hm.is-on .x-hm__wipe { transition: opacity 0.1s var(--d), clip-path 0.9s cubic-bezier(0.45, 0, 0.25, 1) var(--d); }
+.x-hm.is-on .x-hm__bar { transition: opacity 0.1s var(--d), clip-path 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d); }
+.x-hm.is-on .x-hm__pop { transition: opacity 0.2s ease var(--d), scale 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d); }
+@media (prefers-reduced-motion: reduce) { .x-hm__l { transition: none !important; } .x-hm.is-on .x-hm__home, .x-hm.is-on .x-hm__ring { animation: none; } }

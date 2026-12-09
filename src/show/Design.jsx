@@ -4,7 +4,7 @@ import Trail from './Trail.jsx';
 import { asset } from './parts.jsx';
 import { Part } from './Exact.jsx';
 import useRise from './useRise.js';
-import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel, HeroLogo, ChangeShow, ScanDone } from './Motion.jsx';
+import { PersonaSwitch, FlowExact, Dials, skipFlow, skipValue, skipDial, useRiseAll, useScrub, SkinGraph, LogoDraw, Motif, ValueRings, LayerStack, CardSwitch, ScanSeq, GuidePanel, HeroLogo, ChangeShow, ScanDone, HomeShow } from './Motion.jsx';
 import { OV } from './exactData.js';
 import './design.css';
 import './exact.css';
@@ -29,7 +29,7 @@ const ov = (key, alt, extra) => {
   return { src: `${key}.jpg`, x, y, w, h, alt, ...extra };
 };
 const IB = [
-  ov('home', '거울 홈 화면'),
+  ov('home', '거울 홈 화면', { key: 'home', render: (style, cls, g) => <HomeShow style={style} cls={cls} g={g} /> }),
   ov('ind2', '관심 지표 · 수분 낮음, 3일 연속', { scrub: true }),
   ov('ind1', '관심 지표 · 유분 보통, 3일 연속', { scrub: true }),
   ov('focus', '메이크업 가이드 화면'),

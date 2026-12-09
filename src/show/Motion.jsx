@@ -920,6 +920,20 @@ export function ScanDone({ style, cls, g }) {
     }, 1000); // 화면이 떠오른 뒤 시작
     return () => clearTimeout(t);
   }, [vis]);
+  /* '오늘 목표' 숫자: 그래프가 그려지는 동안 42 → 60으로 올라가 목표 점과 함께 멈춘다 */
+  const num = useRef(null);
+  useEffect(() => {
+    const el = num.current;
+    if (!on) return undefined;
+    const t0 = performance.now() + 550;
+    let raf = requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / 900));
+      const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+      el.textContent = String(Math.round(42 + 18 * e));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [on]);
   const at = (key, d, extra) => {
     const [x, y, w, h] = SR[key];
     return { left: k(x), top: k(y), width: k(w), height: k(h), "--d": `${d}s`, ...extra };
@@ -941,6 +955,7 @@ export function ScanDone({ style, cls, g }) {
         {img("halo", "x-sr__pop", 1.45)}
         {img("goal", "x-sr__pop", 1.4)}
         {img("glab", "x-sr__lab", 1.55)}
+        <b className="x-sr__num" ref={num} aria-hidden="true">60</b>
       </div>
     </div>
   );

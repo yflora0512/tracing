@@ -260,4 +260,6 @@
 .x-sr.is-on .x-sr__wipe, .x-sr.is-on .x-sr__fill { transition: clip-path 1s cubic-bezier(0.45, 0, 0.25, 1) var(--d); }
 .x-sr.is-on .x-sr__pop { transition: opacity 0.2s ease var(--d), scale 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d); }
 .x-sr:not(.is-on) .x-sr__wipe, .x-sr:not(.is-on) .x-sr__fill { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .x-sr__l { transition: none !important; } }
+.x-sr__num { position: absolute; left: calc(747.3 * var(--k)); top: calc(131.9 * var(--k)); font: 300 calc(27.17 * var(--k)) / calc(32 * var(--k)) 'Pretendard Variable', Pretendard, sans-serif; color: #222; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.35s ease; }
+.x-sr.is-on .x-sr__num { opacity: 1; transition: opacity 0.3s ease 0.55s; }
+@media (prefers-reduced-motion: reduce) { .x-sr__l, .x-sr__num { transition: none !important; } }

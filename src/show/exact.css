@@ -244,3 +244,20 @@
 .x-chg__card { position: absolute; top: calc(521.9 * var(--k)); width: calc(151.1 * var(--k)); height: calc(79.9 * var(--k)); border-radius: calc(16 * var(--k)); background: rgb(255 255 255 / 0.55); box-shadow: inset 0 0 0 calc(0.8 * var(--k)) rgb(255 255 255 / 0.9); transition: left 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
 .x-chg__cards { position: absolute; left: calc(57.5 * var(--k)); top: calc(505.1 * var(--k)); width: calc(623.4 * var(--k)); height: calc(96.7 * var(--k)); display: block; }
 @media (prefers-reduced-motion: reduce) { .x-chg *, .x-chg__val b { transition: none !important; animation: none !important; } }
+/* 피부 스캔 결과: 알림 → 얼굴 원 + 오늘 목표 그래프 (반복) */
+.x-sr { position: absolute; inset: 0; overflow: hidden; border-radius: calc(22.38 * var(--k)); }
+.x-sr__bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.x-sr__l { position: absolute; display: block; max-width: none; opacity: 0; transition: opacity 0.35s ease, translate 0s 0.35s, scale 0s 0.35s, clip-path 0s 0.35s; }
+.x-sr__pill { translate: 0 calc(-10 * var(--k)); scale: 0.92; }
+.x-sr__area { scale: 0.2; }
+.x-sr__lab { translate: 0 calc(6 * var(--k)); }
+.x-sr__wipe, .x-sr__fill { clip-path: inset(0 100% 0 0); opacity: 1; }
+.x-sr__pop { scale: 0; }
+.x-sr.is-on .x-sr__l { opacity: 1; translate: 0 0; scale: 1; clip-path: inset(0 0 0 0); }
+.x-sr.is-on .x-sr__pill { transition: opacity 0.4s ease var(--d), translate 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) var(--d), scale 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) var(--d); }
+.x-sr.is-on .x-sr__area { transition: opacity 0.35s ease var(--d), scale 0.7s cubic-bezier(0.2, 1.25, 0.4, 1) var(--d); }
+.x-sr.is-on .x-sr__lab { transition: opacity 0.4s ease var(--d), translate 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d); }
+.x-sr.is-on .x-sr__wipe, .x-sr.is-on .x-sr__fill { transition: clip-path 1s cubic-bezier(0.45, 0, 0.25, 1) var(--d); }
+.x-sr.is-on .x-sr__pop { transition: opacity 0.2s ease var(--d), scale 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d); }
+.x-sr:not(.is-on) .x-sr__wipe, .x-sr:not(.is-on) .x-sr__fill { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .x-sr__l { transition: none !important; } }

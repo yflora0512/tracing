@@ -885,3 +885,63 @@ export function ChangeShow({ style, cls, g }) {
     </div>
   );
 }
+
+/* 피부 스캔 결과 화면(Figma 22:3054): '스캔 완료' 알림이 먼저 뜨고, 이어서 얼굴 위 원들이 퍼지며
+   그와 동시에 오른쪽 '오늘 목표' 그래프가 왼쪽부터 그려진다. 스크롤 없이 그 자리에서 반복. */
+const SR = {
+  pill: [307.6, 107.1, 97.8, 33.6],
+  a1: [262.8, 300.1, 130.2, 140.7], a2: [406.5, 332.9, 61.7, 61.7], a3: [348.7, 251.9, 25.3, 25.3],
+  a4: [302.5, 203.8, 25.3, 25.3], a5: [364.2, 225, 40.7, 40.7],
+  l1: [111.6, 352.1, 81.2, 33], l2: [526.6, 226.9, 66.2, 33],
+  area: [753.1, 179, 248.9, 50.5], line: [752.3, 178.1, 250.7, 38.7],
+  halo: [993.4, 170.7, 14.5, 17.3], goal: [997.2, 174.5, 9.6, 9.6], glab: [974.9, 145.8, 32.9, 27],
+};
+const SR_AREAS = ["a1", "a2", "a5", "a3", "a4"]; // 볼 → 반대쪽 볼 → T존 순서로 퍼진다
+const SR_SHOW = 4000; // 다 뜬 채 머무는 시간까지
+const SR_GAP = 700; // 사라진 뒤 다시 시작하기까지
+
+export function ScanDone({ style, cls, g }) {
+  const ref = useRef(null);
+  const [vis, setVis] = useState(false);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVis(e.isIntersecting), { rootMargin: "0px 0px -10% 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!vis) return setOn(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOn(true);
+    let t = setTimeout(function step() {
+      setOn((v) => {
+        t = setTimeout(step, v ? SR_GAP : SR_SHOW);
+        return !v;
+      });
+    }, 1000); // 화면이 떠오른 뒤 시작
+    return () => clearTimeout(t);
+  }, [vis]);
+  const at = (key, d, extra) => {
+    const [x, y, w, h] = SR[key];
+    return { left: k(x), top: k(y), width: k(w), height: k(h), "--d": `${d}s`, ...extra };
+  };
+  const img = (key, c, d, extra) => (
+    <img key={key} className={`x-sr__l ${c}`} src={asset(`x2/ov/sr/${key}.png`)} alt="" style={at(key, d, extra)} loading="lazy" decoding="async" />
+  );
+  return (
+    /* 바깥 div는 떠오름(rise)이 붙이는 is-in을 지키도록 className을 바꾸지 않는다 */
+    <div className={cls} style={style} data-g={g} ref={ref}>
+      <div className={`x-sr${on ? " is-on" : ""}`} role="img" aria-label="피부 스캔 완료 — 볼 홍조·건조 3단계, T존 트러블 2단계, 오늘 수분 목표 42에서 60">
+        <img className="x-sr__bg" src={asset("x2/ov/sr/bg.jpg")} alt="" loading="lazy" decoding="async" />
+        {img("pill", "x-sr__pill", 0)}
+        {SR_AREAS.map((a, i) => img(a, "x-sr__area", 0.55 + i * 0.09))}
+        {img("l1", "x-sr__lab", 0.95)}
+        {img("l2", "x-sr__lab", 1.05)}
+        {img("area", "x-sr__fill", 0.7)}
+        {img("line", "x-sr__wipe", 0.55)}
+        {img("halo", "x-sr__pop", 1.45)}
+        {img("goal", "x-sr__pop", 1.4)}
+        {img("glab", "x-sr__lab", 1.55)}
+      </div>
+    </div>
+  );
+}
